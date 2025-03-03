@@ -1,2 +1,0 @@
-# wiss-portfolio
-# wissal-portfolio
