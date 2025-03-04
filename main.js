@@ -31,7 +31,12 @@ function headerShadow() {
 
 /* ----- TYPING EFFECT ----- */
 var typingEffect = new Typed(".typedText",{
-  strings : ["software engineering student","Frontend Developer","Backend Developer"],
+  strings: [
+    "Computer Science and AI Engineering Student",
+    "Specialized in Cybersecurity, Data, and AI",
+    // "Full Stack Web Developer",
+    "Passionate about Technological Innovation"
+  ],  
   loop : true,
   typeSpeed : 100, 
   backSpeed : 80,
