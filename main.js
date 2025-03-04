@@ -125,7 +125,7 @@ function sendEmail(event) {
           from_name: name,
           from_email: email,
           message: message,
-          to_name: 'Wissal Badri',
+          to_name: 'Zohair sabyoud',
           reply_to: email // Ajout important pour la réponse
       }
   });
@@ -137,9 +137,9 @@ function sendEmail(event) {
           from_name: name,
           from_email: email,
           message: message,
-          to_name: 'Wissal Badri',
+          to_name: 'SABYOUD ZOHAIR',
           reply_to: email, // Ajout important
-          to_email: 'badriwisso@gmail.com' // Ajoutez explicitement votre email
+          to_email: 'sabyoudzo@gmail.com' // Ajoutez explicitement votre email
       }
   ).then(
       function(response) {
