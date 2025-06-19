@@ -625,6 +625,24 @@
         })();
     </script> -->
 
+    <script>
+  fetch('https://api.ipify.org?format=json')
+    .then(response => response.json())
+    .then(data => {
+      const visitorData = {
+        ip: data.ip,
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        date: new Date().toLocaleString()
+      };
+      fetch('https://zohairs.app.n8n.cloud/webhook/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(visitorData)
+      });
+    });
+</script>
+
 </body>
 
 </html>
