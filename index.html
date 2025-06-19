@@ -372,8 +372,8 @@
                     <h1>Projects</h1>
                 </div>
 
-            
-                
+
+
                 <div class="certifications-container">
                     <div class="certification-card">
                         <div class="certification-img">
@@ -381,7 +381,8 @@
                         </div>
                         <h3>IOT Drowsiness Detection System 🛡️</h3>
                         <p>
-                            Smart drowsiness detection using MediaPipe, PyQt5 UI, and Arduino buzzer alerts — detects blinks, yawns, and microsleep in real time.
+                            Smart drowsiness detection using MediaPipe, PyQt5 UI, and Arduino buzzer alerts — detects
+                            blinks, yawns, and microsleep in real time.
                         </p>
                         <a href="https://lnkd.in/e3W9tDYV" class="project-btn" target="_blank">
                             View Project <i class="uil uil-github"></i>
@@ -525,13 +526,18 @@
                     </div>
 
                     <!-- Form Section -->
-                     <div class="col" style="flex: 1; display: flex;">
-                        <div class="form-control" style="padding: 20px; width: 100%; display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-                            <form id="contactForm" onsubmit="sendEmail(event)" style="display: flex; flex-direction: column; height: 100%;">
-                                <div class="form-inputs" style="margin-bottom: 15px; display: flex; justify-content: space-between;">
-                                    <input type="text" id="firstName" class="input-field" placeholder="First Name" required
+                    <div class="col" style="flex: 1; display: flex;">
+                        <div class="form-control"
+                            style="padding: 20px; width: 100%; display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                            <form id="contactForm" onsubmit="sendEmail(event)"
+                                style="display: flex; flex-direction: column; height: 100%;">
+                                <div class="form-inputs"
+                                    style="margin-bottom: 15px; display: flex; justify-content: space-between;">
+                                    <input type="text" id="firstName" class="input-field" placeholder="First Name"
+                                        required
                                         style="width: 48%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px;">
-                                    <input type="text" id="lastName" class="input-field" placeholder="Last Name" required
+                                    <input type="text" id="lastName" class="input-field" placeholder="Last Name"
+                                        required
                                         style="width: 48%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px;">
                                 </div>
                                 <div class="form-inputs" style="margin-bottom: 15px;">
@@ -543,15 +549,16 @@
                                         style="width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px; height: 100%; min-height: 150px;"></textarea>
                                 </div>
                                 <div class="form-button" style="text-align: center; margin-top: 15px;">
-                                    <button type="submit" class="btn" style="background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
+                                    <button type="submit" class="btn"
+                                        style="background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
                                         Send <i class="uil uil-message" style="margin-left: 8px;"></i>
                                     </button>
                                 </div>
                             </form>
                         </div>
-                    </div>  
+                    </div>
                     <!-- Form Section -->
-                    
+
 
                 </div>
             </section>
@@ -626,22 +633,26 @@
     </script> -->
 
     <script>
-  fetch('https://api.ipify.org?format=json')
-    .then(response => response.json())
-    .then(data => {
-      const visitorData = {
-        ip: data.ip,
-        url: window.location.href,
-        userAgent: navigator.userAgent,
-        date: new Date().toLocaleString()
-      };
-      fetch('https://zohairs.app.n8n.cloud/webhook-test/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(visitorData)
-      });
-    });
-</script>
+        // Obtenir l'adresse IP publique du visiteur
+        fetch('https://api.ipify.org?format=json')
+            .then(response => response.json())
+            .then(data => {
+                // Préparer les données du visiteur
+                const visitorData = {
+                    ip: data.ip,
+                    url: window.location.href,
+                    userAgent: navigator.userAgent,
+                    date: new Date().toLocaleString()
+                };
+
+                // Envoyer les données au webhook n8n
+                fetch('https://zohairs.app.n8n.cloud/webhook/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(visitorData)
+                });
+            });
+    </script>
 
 </body>
 
