@@ -1,7 +1,7 @@
 /* ----- NAVIGATION BAR FUNCTION ----- */
 function downloadCV() {
   // window.location.href = '/pdf/cv.pdf';
-  window.location.href = '/pdf/Sabyoud-Zohair.pdf';
+  window.location.href = '/pdf/Sabyoud Zohair.pdf';
 }
 function myMenuFunction() {
   var menuBtn = document.getElementById("myNavMenu");
