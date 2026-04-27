@@ -1,8 +1,8 @@
 /* ----- NAVIGATION BAR FUNCTION ----- */
 function downloadCV() {
-  // window.location.href = '/pdf/cv.pdf';
-  window.location.href = '/pdf/Sabyoud Zohair.pdf';
+  window.location.href = "/pdf/Zohair_Sabyoud_AI_Engineer.pdf";
 }
+
 function myMenuFunction() {
   var menuBtn = document.getElementById("myNavMenu");
 
@@ -35,235 +35,252 @@ var typingEffect = new Typed(".typedText", {
   strings: [
     "Computer Science and AI Engineering Student",
     "Specialized in Cybersecurity, Data, and AI",
-    // "Full Stack Web Developer",
     "Passionate about Technological Innovation"
   ],
   loop: true,
   typeSpeed: 100,
   backSpeed: 80,
   backDelay: 2000
-})
+});
 
 /* ----- ## -- SCROLL REVEAL ANIMATION -- ## ----- */
 const sr = ScrollReveal({
-  origin: 'top',
-  distance: '80px',
+  origin: "top",
+  distance: "80px",
   duration: 2000,
   reset: true
-})
+});
 
 /* -- HOME -- */
-sr.reveal('.featured-text-card', {})
-sr.reveal('.featured-name', { delay: 100 })
-sr.reveal('.featured-text-info', { delay: 200 })
-sr.reveal('.featured-text-btn', { delay: 200 })
-sr.reveal('.social_icons', { delay: 200 })
-sr.reveal('.featured-image', { delay: 300 })
+sr.reveal(".featured-text-card", {});
+sr.reveal(".featured-name", { delay: 100 });
+sr.reveal(".featured-text-info", { delay: 200 });
+sr.reveal(".featured-text-btn", { delay: 200 });
+sr.reveal(".social_icons", { delay: 200 });
+sr.reveal(".featured-image", { delay: 300 });
 
 /* -- PROJECT BOX -- */
-sr.reveal('.project-box', { interval: 200 })
+sr.reveal(".project-box", { interval: 200 });
 
 /* -- HEADINGS -- */
-sr.reveal('.top-header', {})
+sr.reveal(".top-header", {});
 
 /* -- ABOUT INFO & CONTACT INFO -- */
 const srLeft = ScrollReveal({
-  origin: 'left',
-  distance: '80px',
+  origin: "left",
+  distance: "80px",
   duration: 2000,
   reset: true
-})
+});
 
-srLeft.reveal('.about-info', { delay: 100 })
-srLeft.reveal('.contact-info', { delay: 100 })
+srLeft.reveal(".about-info", { delay: 100 });
+srLeft.reveal(".contact-info", { delay: 100 });
 
 /* -- ABOUT SKILLS & FORM BOX -- */
 const srRight = ScrollReveal({
-  origin: 'right',
-  distance: '80px',
+  origin: "right",
+  distance: "80px",
   duration: 2000,
   reset: true
-})
+});
 
-srRight.reveal('.skills-box', { delay: 100 })
-srRight.reveal('.form-control', { delay: 100 })
+srRight.reveal(".skills-box", { delay: 100 });
+srRight.reveal(".form-control", { delay: 100 });
 
 /* ----- CHANGE ACTIVE LINK ----- */
-const sections = document.querySelectorAll('section[id]')
+const sections = document.querySelectorAll("section[id]");
 
 function scrollActive() {
   const scrollY = window.scrollY;
 
-  sections.forEach(current => {
-    const sectionHeight = current.offsetHeight,
-      sectionTop = current.offsetTop - 50,
-      sectionId = current.getAttribute('id')
+  sections.forEach((current) => {
+    const sectionHeight = current.offsetHeight;
+    const sectionTop = current.offsetTop - 50;
+    const sectionId = current.getAttribute("id");
+    const activeLink = document.querySelector(".nav-menu a[href*=" + sectionId + "]");
+
+    if (!activeLink) {
+      return;
+    }
 
     if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-      document.querySelector('.nav-menu a[href*=' + sectionId + ']').classList.add('active-link')
+      activeLink.classList.add("active-link");
     } else {
-      document.querySelector('.nav-menu a[href*=' + sectionId + ']').classList.remove('active-link')
+      activeLink.classList.remove("active-link");
     }
-  })
+  });
 }
 
-window.addEventListener('scroll', scrollActive)
-
-
-
-// function sendEmail(event) {
-//   event.preventDefault();
-
-//   const name = document.getElementById('name').value.trim();
-//   const email = document.getElementById('email').value.trim();
-//   const message = document.getElementById('message').value.trim();
-
-//   // Afficher les données avant l'envoi
-//   console.log("Tentative d'envoi avec:", {
-//       service_id: 'service_md72539',
-//       template_id: 'template_34tgm6a',
-//       data: {
-//           from_name: name,
-//           from_email: email,
-//           message: message,
-//           to_name: 'Zohair sabyoud',
-//           reply_to: email // Ajout important pour la réponse
-//       }
-//   });
-
-//   emailjs.send(
-//       'service_md72539',
-//       'template_34tgm6a',
-//       {
-//           from_name: name,
-//           from_email: email,
-//           message: message,
-//           to_name: 'SABYOUD ZOHAIR',
-//           reply_to: email, // Ajout important
-//           to_email: 'sabyoudzo@gmail.com' // Ajoutez explicitement votre email
-//       }
-//   ).then(
-//       function(response) {
-//           console.log("Succès!", response);
-//           Swal.fire({
-//               icon: 'success',
-//               title: 'Envoyé!',
-//               text: 'Message envoyé avec succès! ID: ' + response.status
-//           });
-//       },
-//       function(error) {
-//           console.log("Échec:", error);
-//           Swal.fire({
-//               icon: 'error',
-//               title: 'Erreur',
-//               text: 'Erreur d\'envoi: ' + error.text
-//           });
-//       }
-//   );
-// }
-// document.addEventListener("DOMContentLoaded", function () {
-//   emailjs.init("service_0xqe2oa"); // Remplace par ta vraie Public Key
-
-//   document.getElementById("contactForm").addEventListener("submit", function (event) {
-//     event.preventDefault();
-
-//     const name = document.getElementById("firstName").value.trim();
-//     const email = document.getElementById("email").value.trim();
-//     const message = document.getElementById("message").value.trim();
-
-//     emailjs.send("service_0xqe2oa", "template_kf76oy6", {
-//       from_name: name,
-//       from_email: email,
-//       message: message,
-//       to_name: "SABYOUD ZOHAIR",
-//       reply_to: email,
-//       to_email: "z.sabyoud@hestim.ma"
-//     }).then(
-//       function (response) {
-//         console.log("Succès!", response);
-//         alert("Message envoyé avec succès !");
-//       },
-//       function (error) {
-//         console.log("Échec:", error);
-//         alert("Erreur d'envoi : " + error.text);
-//       }
-//     );
-//   });
-// });
-
+window.addEventListener("scroll", scrollActive);
 
 document.addEventListener("DOMContentLoaded", function () {
-  emailjs.init("hB9IstJutB0xpEhNu"); // Remplace avec ta vraie Public Key
+  emailjs.init("hB9IstJutB0xpEhNu");
 
-  document.getElementById("contactForm").addEventListener("submit", function (event) {
+  const contactForm = document.getElementById("contactForm");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
       const name = document.getElementById("firstName").value.trim();
       const email = document.getElementById("email").value.trim();
       const message = document.getElementById("message").value.trim();
 
-      emailjs.send("service_0xqe2oa", "template_kf76oy6", {  // Remplace par ton vrai Service ID et Template ID
-          from_name: name,
-          from_email: email,
-          message: message,
-          to_name: "SABYOUD ZOHAIR",
-          reply_to: email,
-          to_email: "z.sabyoud@hestim.ma"
+      emailjs.send("service_0xqe2oa", "template_kf76oy6", {
+        from_name: name,
+        from_email: email,
+        message: message,
+        to_name: "SABYOUD ZOHAIR",
+        reply_to: email,
+        to_email: "z.sabyoud@hestim.ma"
       }).then(
-          function (response) {
-              console.log("Succès!", response);
-              alert("Message envoyé avec succès !");
-          },
-          function (error) {
-              console.log("Échec:", error);
-              alert("Erreur d'envoi : " + error.text);
-          }
+        function (response) {
+          console.log("Succes!", response);
+          alert("Message envoye avec succes !");
+        },
+        function (error) {
+          console.log("Echec:", error);
+          alert("Erreur d'envoi : " + error.text);
+        }
       );
-  });
+    });
+  }
+
+  initTheme();
+  initProjectModal();
 });
 
-
-
-  
-// Fonction pour gérer le changement de thème
+// Fonction pour gerer le changement de theme
 function toggleTheme() {
-  // Récupérer l'élément body
-  const body = document.body;
-  // Récupérer l'icône du thème
-  const themeIcon = document.getElementById('theme-icon');
+  const themeIcon = document.getElementById("theme-icon");
 
-  // Vérifier le thème actuel
-  if (document.documentElement.getAttribute('data-theme') === 'dark') {
-    // Passer au thème clair
-    document.documentElement.setAttribute('data-theme', 'light');
-    themeIcon.className = 'uil uil-sun';
-    // Sauvegarder la préférence
-    localStorage.setItem('theme', 'light');
+  if (document.documentElement.getAttribute("data-theme") === "dark") {
+    document.documentElement.setAttribute("data-theme", "light");
+    themeIcon.className = "uil uil-sun";
+    localStorage.setItem("theme", "light");
   } else {
-    // Passer au thème sombre
-    document.documentElement.setAttribute('data-theme', 'dark');
-    themeIcon.className = 'uil uil-moon';
-    // Sauvegarder la préférence
-    localStorage.setItem('theme', 'dark');
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeIcon.className = "uil uil-moon";
+    localStorage.setItem("theme", "dark");
   }
 }
 
-// Fonction pour initialiser le thème au chargement de la page
+// Fonction pour initialiser le theme au chargement de la page
 function initTheme() {
-  // Récupérer le thème sauvegardé ou utiliser le thème clair par défaut
-  const savedTheme = localStorage.getItem('theme') || 'light';
-  const themeIcon = document.getElementById('theme-icon');
+  const savedTheme = localStorage.getItem("theme") || "light";
+  const themeIcon = document.getElementById("theme-icon");
 
-  // Appliquer le thème sauvegardé
-  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.documentElement.setAttribute("data-theme", savedTheme);
 
-  // Mettre à jour l'icône
-  if (savedTheme === 'dark') {
-    themeIcon.className = 'uil uil-moon';
+  if (!themeIcon) {
+    return;
+  }
+
+  if (savedTheme === "dark") {
+    themeIcon.className = "uil uil-moon";
   } else {
-    themeIcon.className = 'uil uil-sun';
+    themeIcon.className = "uil uil-sun";
   }
 }
 
-// Appeler initTheme au chargement de la page
-document.addEventListener('DOMContentLoaded', initTheme);
+function initProjectModal() {
+  const modal = document.getElementById("projectModal");
+  const modalTitle = document.getElementById("projectModalTitle");
+  const modalImage = document.getElementById("projectModalImage");
+  const modalText = document.getElementById("projectModalText");
+  const modalLink = document.getElementById("projectModalLink");
+  const modalClose = document.getElementById("projectModalClose");
+  const projectCards = document.querySelectorAll("#projects .certification-card");
+
+  if (!modal || !modalTitle || !modalImage || !modalText || !modalLink || !modalClose || !projectCards.length) {
+    return;
+  }
+
+  let lastFocusedCard = null;
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+
+    if (lastFocusedCard) {
+      lastFocusedCard.focus();
+    }
+  }
+
+  function openModal(card) {
+    const image = card.querySelector(".certification-img img");
+    const title = card.querySelector("h3");
+    const paragraphs = Array.from(card.querySelectorAll("p"));
+    const projectLink = card.querySelector("a.project-btn");
+
+    if (!image || !title || !projectLink) {
+      return;
+    }
+
+    modalTitle.textContent = title.textContent.trim();
+    modalImage.src = image.src;
+    modalImage.alt = image.alt || title.textContent.trim();
+    modalText.innerHTML = paragraphs.map((paragraph) => `<p>${paragraph.innerHTML}</p>`).join("");
+    modalLink.href = projectLink.href;
+    modalLink.innerHTML = projectLink.innerHTML;
+
+    lastFocusedCard = card;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modalClose.focus();
+  }
+
+  projectCards.forEach((card) => {
+    card.classList.add("is-clickable");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Open details for ${card.querySelector("h3")?.textContent.trim() || "project"}`);
+
+    const externalLink = card.querySelector("a.project-btn");
+    if (externalLink) {
+      externalLink.addEventListener("click", (event) => {
+        event.stopPropagation();
+      });
+    }
+
+    const detailsButton = document.createElement("button");
+    detailsButton.type = "button";
+    detailsButton.className = "project-btn project-details-btn";
+    detailsButton.textContent = "Read Details";
+    detailsButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openModal(card);
+    });
+
+    card.appendChild(detailsButton);
+
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        return;
+      }
+
+      openModal(card);
+    });
+
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openModal(card);
+      }
+    });
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target.hasAttribute("data-close-modal")) {
+      closeModal();
+    }
+  });
+
+  modalClose.addEventListener("click", closeModal);
+
+  document.addEventListener("keydown", (event) => {
+    if (!modal.hidden && event.key === "Escape") {
+      closeModal();
+    }
+  });
+}
