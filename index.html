@@ -4,254 +4,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- --------- UNICONS ---------- -->
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
-
-    <!-- --------- CSS ---------- -->
     <link rel="stylesheet" href="./style.css">
-
-    <!-- --------- FAVICON ---------- -->
     <link rel="icon" type="image/png" href="./images/me.jpg">
-
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.32/sweetalert2.min.css">
-
     <title>SABYOUD ZOHAIR</title>
 </head>
 
 <body>
     <div class="container">
-        <!-- --------------- HEADER --------------- -->
         <nav id="header">
             <div class="nav-logo">
                 <p class="nav-name">Zohair</p>
                 <span>.</span>
             </div>
+
             <div class="nav-menu" id="myNavMenu">
                 <ul class="nav_menu_list">
                     <li class="nav_list">
-                        <a href="#home" class="nav-link active-link">Home</a>
+                        <a href="#home" class="nav-link active-link" data-i18n="nav.home">Home</a>
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
-                        <a href="#about" class="nav-link">About</a>
+                        <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
-                        <a href="#projects" class="nav-link">Projects</a>
+                        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
-                        <a href="#contact" class="nav-link">Contact</a>
+                        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
                         <div class="circle"></div>
                     </li>
-                    <button class="theme-toggle" onclick="toggleTheme()">
-                        <i id="theme-icon" class="uil uil-sun"></i>
-                    </button>
+                    <li class="nav_list nav-controls">
+                        <div class="lang-switch" aria-label="Language switch">
+                            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+                        </div>
+                        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
+                            <i id="theme-icon" class="uil uil-sun"></i>
+                        </button>
+                    </li>
                 </ul>
             </div>
+
             <div class="nav-button">
-                <button class="btn" onclick="downloadCV()">Download CV <i class="uil uil-file-alt"></i></button>
+                <button class="btn" type="button" onclick="downloadCV()">
+                    <span data-i18n="actions.downloadCv">Download CV</span> <i class="uil uil-file-alt"></i>
+                </button>
             </div>
+
             <div class="nav-menu-btn">
                 <i class="uil uil-bars" onclick="myMenuFunction()"></i>
             </div>
         </nav>
 
-
-        <!-- -------------- MAIN ---------------- -->
         <main class="wrapper">
-            <!-- -------------- FEATURED BOX ---------------- -->
             <section class="featured-box" id="home">
                 <div class="featured-text">
                     <div class="featured-text-card">
-                        <span> SABYOUD ZOHAIR</span>
+                        <span>SABYOUD ZOHAIR</span>
                     </div>
-                    <div class="featured-name">
-                        <p>I'm <span class="typedText"></span></p>
-                    </div>
-                    <div class="featured-text-info">
-                        <p>Computer Science and AI Engineering Student | Specialized in Cybersecurity, Data, and AI |
-                            Full Stack Web Developer | Passionate about Technological Innovation and Solving Complex
-                            Challenges!</p>
 
+                    <div class="featured-name">
+                        <p><span data-i18n="hero.prefix">I'm</span> <span class="typedText"></span></p>
                     </div>
+
+                    <div class="featured-text-info">
+                        <p data-i18n="hero.description">
+                            Computer Science and AI Engineering Student | Specialized in Cybersecurity, Data, and AI |
+                            Full Stack Web Developer | Passionate about technological innovation and solving complex challenges.
+                        </p>
+                    </div>
+
                     <div class="featured-text-btn">
-                        <button class="btn blue-btn">Hire Me</button>
-                        <button class="btn" onclick="downloadCV()">Download CV <i class="uil uil-file-alt"></i></button>
+                        <a href="#contact" class="btn blue-btn" data-i18n="actions.hireMe">Hire Me</a>
+                        <button class="btn" type="button" onclick="downloadCV()">
+                            <span data-i18n="actions.downloadCv">Download CV</span> <i class="uil uil-file-alt"></i>
+                        </button>
                     </div>
+
                     <div class="social_icons">
                         <div class="icon">
-                            <a href="https://www.credly.com/users/sabyoud-zohair" target="_blank">
+                            <a href="https://www.credly.com/users/sabyoud-zohair" target="_blank" rel="noopener noreferrer">
                                 <i class="uil uil-award"></i>
-
                             </a>
                         </div>
                         <div class="icon">
-                            <a href="https://www.linkedin.com/in/sabyoud-zohair-a5635920a/" target="_blank">
+                            <a href="https://www.linkedin.com/in/sabyoud-zohair-a5635920a/" target="_blank" rel="noopener noreferrer">
                                 <i class="uil uil-linkedin-alt"></i>
                             </a>
                         </div>
                         <div class="icon">
-                            <a href="https://github.com/ZouhairSA" target="_blank">
+                            <a href="https://github.com/ZouhairSA" target="_blank" rel="noopener noreferrer">
                                 <i class="uil uil-github-alt"></i>
                             </a>
                         </div>
                     </div>
-
                 </div>
+
                 <div class="featured-image">
                     <div class="image">
-                        <img src="./images/me.jpg" alt="avatar">
+                        <img src="./images/me.jpg" alt="Zohair portrait">
                     </div>
                 </div>
+
                 <div class="scroll-icon-box">
                     <a href="#about" class="scroll-btn">
                         <i class="uil uil-mouse-alt"></i>
-                        <p>Scroll Down</p>
+                        <p data-i18n="actions.scrollDown">Scroll Down</p>
                     </a>
                 </div>
-
             </section>
-
-            <!-- <section class="section" id="about">
-                <div class="about-container">
-                    <div class="about-left">
-                        <div class="about-info">
-                            <h3>My introduction</h3>
-                            <p>Étudiant en génie informatique et intelligence artificielle, 
-                                spécialisé en Cybersécurité, Data et IA, et développeur Web Full Stack. Passionné par l'innovation technologique et la résolution de défis complexes, je maîtrise HTML, CSS, JavaScript, C, C++ avancé et Java, ce qui me permet de concevoir des applications interactives et performantes. J’ai également de l’expérience avec les bases de données comme MySQL et MongoDB, ainsi que les technologies backend telles qu’Express.js.</p>
-
-                            <div class="about-btn">
-                                <button class="btn" onclick="downloadCV()">Download CV <i class="uil uil-import"></i></button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="about-right">
-                        <div class="tools-section">
-                            <div class="tools-category">
-                                <h3>Frontend</h3>
-                                <div class="tools-grid">
-                                    <div class="tool-item">
-                                        <img src="./images/html.jpg" alt="HTML">
-                                        <span>HTML</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/css.jpg" alt="CSS">
-                                        <span>CSS</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/javascript.jpg" alt="JavaScript">
-                                        <span>JavaScript</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tools-category">
-                                <h3>Backend</h3>
-                                <div class="tools-grid">
-                                    <div class="tool-item">
-                                        <img src="./images/java.jpg" alt="Java">
-                                        <span>Java</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/nodejs.jpg" alt="Node.js">
-                                        <span>Node.js</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/express.jpg" alt="Express">
-                                        <span>Express</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/c.png" alt="C">
-                                        <span>C</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/c++.png" alt="C++">
-                                        <span>C++</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="tools-category">
-                                <h3>Database</h3>
-                                <div class="tools-grid">
-                                    <div class="tool-item">
-                                        <img src="./images/mysql.jpg" alt="MySQL">
-                                        <span>MySQL</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/mongodb (2).jpg" alt="MongoDB">
-                                        <span>MongoDB</span>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <div class="tools-category">
-                                <h3>Other Tools</h3>
-                                <div class="tools-grid">
-                                    <div class="tool-item">
-                                        <img src="./images/git.jpg" alt="Git">
-                                        <span>Git</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/github.jpg" alt="Github">
-                                        <span>Github</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> -->
 
             <section class="section" id="about">
                 <div class="about-container">
                     <div class="about-left">
                         <div class="about-info">
-                            <h3>My introduction</h3>
-                            <p>Computer Science and AI Engineering student | Specialized in Cybersecurity, Data, and AI
-                                | Full Stack Web Developer | Enthusiast of technological innovation and tackling complex
-                                challenges. Skilled in building dynamic, high-performance applications and passionate
-                                about leveraging cutting-edge technologies to create impactful solutions.</p>
-                            <br>
+                            <h3 data-i18n="about.title">My introduction</h3>
+                            <p data-i18n="about.description">
+                                Computer Science and AI Engineering student specialized in Cybersecurity, Data, and AI.
+                                I build reliable web, cloud, and AI solutions with a strong focus on performance, security,
+                                and real-world impact.
+                            </p>
                             <div class="about-btn">
-                                <button class="btn" onclick="downloadCV()">Download CV <i
-                                        class="uil uil-import"></i></button>
+                                <button class="btn" type="button" onclick="downloadCV()">
+                                    <span data-i18n="actions.downloadCv">Download CV</span> <i class="uil uil-import"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
 
                     <div class="about-right">
                         <div class="tools-section">
-
-                            <!-- Frontend -->
-                            <!-- <div class="tools-category">
-                                <h3>Frontend</h3>
-                                <div class="tools-grid">
-                                    <div class="tool-item">
-                                        <img src="./images/html.jpg" alt="HTML">
-                                        <span>HTML</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/css.jpg" alt="CSS">
-                                        <span>CSS</span>
-                                    </div>
-                                    <div class="tool-item">
-                                        <img src="./images/javascript.jpg" alt="JavaScript">
-                                        <span>JavaScript</span>
-                                    </div>
-                                </div>
-                            </div> -->
-
-                            <!-- Backend -->
                             <div class="tools-category">
-                                <!-- <h3 class="text-center">Backend</h3> -->
-                                <div class="tools-category text-center">
-                                    <h3>Backend</h3>
-                                </div>
+                                <h3 data-i18n="skills.backend">Backend</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
                                         <img src="./images/java.jpg" alt="Java">
@@ -266,7 +154,7 @@
                                         <span>Express</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/laravel.jpg" alt="C">
+                                        <img src="./images/laravel.jpg" alt="Laravel">
                                         <span>Laravel</span>
                                     </div>
                                     <div class="tool-item">
@@ -279,9 +167,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- Cybersecurity -->
+
                             <div class="tools-category">
-                                <h3>Cybersecurity</h3>
+                                <h3 data-i18n="skills.cybersecurity">Cybersecurity</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
                                         <img src="./images/kalilinux.png" alt="Kali Linux">
@@ -298,9 +186,8 @@
                                 </div>
                             </div>
 
-                            <!-- AI & Data -->
                             <div class="tools-category">
-                                <h3>AI & Data</h3>
+                                <h3 data-i18n="skills.aiData">AI &amp; Data</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
                                         <img src="./images/python.png" alt="Python">
@@ -325,9 +212,8 @@
                                 </div>
                             </div>
 
-                            <!-- DevOps & Cloud -->
                             <div class="tools-category">
-                                <h3>DevOps & Cloud</h3>
+                                <h3 data-i18n="skills.devops">DevOps &amp; Cloud</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
                                         <img src="./images/docker.jpg" alt="Docker">
@@ -343,9 +229,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- Database -->
+
                             <div class="tools-category">
-                                <h3>Database</h3>
+                                <h3 data-i18n="skills.database">Database</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
                                         <img src="./images/mysql.jpg" alt="MySQL">
@@ -357,202 +243,18 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- -------------- CERTIFICATIONS BOX ---------------- -->
-
-            <!-- -------------- PROJECT BOX ---------------- -->
-
             <section class="section" id="projects">
                 <div class="top-header">
-                    <h1>Projects</h1>
+                    <h1 data-i18n="projects.title">Projects</h1>
+                    <span data-i18n="projects.subtitle">Selected work across cybersecurity, AI, and full-stack engineering.</span>
                 </div>
 
-
-
-                <div class="certifications-container">
-
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/HoneyPot.png" alt="Cloud SSH Honeypot & SOC Monitoring">
-                        </div>
-
-                        <h3>Cloud SSH Honeypot & SOC Monitoring 🔐☁️</h3>
-
-                        <p>
-                            Design and deployment of a <strong>cloud-based SSH Honeypot</strong> on <strong>AWS</strong>
-                            using <strong>Cowrie</strong> to simulate real cyber attacks and capture attacker behavior
-                            (login attempts, commands, intrusion patterns).
-                        </p>
-
-                        <p>
-                            Integrated with the <strong>ELK Stack (Elasticsearch, Logstash, Kibana)</strong> for
-                            real-time log analysis and visualization, combined with a <strong>Python automation
-                                layer</strong>
-                            to generate alerts, reports, and actionable security insights through a <strong>SOC
-                                dashboard</strong>.
-                        </p>
-
-                        <a href="https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_cybersecurity-soc-honeypot-ugcPost-7454563464531935232-eW26?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ" class="project-btn" target="_blank">
-                            View Project <i class="uil uil-linkedin"></i>
-                        </a>
-
-                    </div>
-
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/Fire_ML_Ops_AWS.png" alt="End-to-End MLOps Pipeline on AWS 🚀">
-                        </div>
-
-                        <h3>End-to-End MLOps Pipeline on AWS |YOLO🚀</h3>
-
-                        <p>
-                            Design and deployment of a <strong>production-ready MLOps architecture</strong> for a
-                            <strong>Computer Vision</strong> model (<strong>YOLO</strong>) on <strong>AWS</strong>.
-                            The project covers the full ML lifecycle, from model training to automated deployment,
-                            following industry-grade <strong>MLOps & DevOps best practices</strong>.
-                        </p>
-
-                        <p>
-                            Key components include <strong>Docker containerization</strong>,
-                            <strong>CI/CD pipelines with GitHub Actions</strong>,
-                            <strong>Flask REST API</strong>, and deployment on
-                            <strong>AWS EC2</strong> for real-time inference.
-                        </p>
-
-                        <a href="https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_mlops-iaenproduction-computervision-activity-7412455158074335232-K3bt?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ"
-                            class="project-btn" target="_blank">
-                            View Project <i class="uil uil-linkedin"></i>
-                        </a>
-                    </div>
-
-
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/M1.jpg" alt="AWS SOC Implementation 🔐">
-                        </div>
-                        <h3>Implementation of a Security Operations Center (SOC) on AWS ☁️</h3>
-                        <p>
-                            Design and deployment of a complete SOC architecture on AWS integrating
-                            <strong>Suricata</strong>,
-                            <strong>Wazuh</strong>, and the <strong>ELK Stack</strong> for real-time intrusion
-                            detection,
-                            centralized log management, and advanced cybersecurity monitoring across cloud
-                            infrastructure.
-                        </p>
-                        <a href="https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_cybersecurity-soc-wazuh-activity-7383464373119512576-eanz?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ"
-                            class="project-btn" target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-
-
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/S8_Ttriche.png" alt="Automatic Cheating Detection System 🛡️">
-                        </div>
-                        <h3>Automatic Cheating Detection System 🔍</h3>
-                        <p>
-                            Real-time cheating detection system using advanced object detection technology, based on
-                            surveillance camera footage, developed with React JS, MongoDB, and Firebase to identify
-                            behaviors like phone use.
-                        </p>
-                        <a href="https://www.linkedin.com/in/sabyoud-zohair-a5635920a/" class="project-btn"
-                            target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/images01.png" alt="Intelligent Drowsiness Detection System 🛡️">
-                        </div>
-                        <h3>IOT Drowsiness Detection System 🛡️</h3>
-                        <p>
-                            Smart drowsiness detection using MediaPipe, PyQt5 UI, and Arduino buzzer alerts — detects
-                            blinks, yawns, and microsleep in real time.
-                        </p>
-                        <a href="https://lnkd.in/e3W9tDYV" class="project-btn" target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/P4.png" alt="Crowd Detection">
-                        </div>
-                        <h3>CROWD DETECTION 🎥</h3>
-                        <p>Advanced real-time crowd detection model, optimized to accurately identify areas of high
-                            density.</p>
-                        <a href="https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_computervision-crowddetection-ai-activity-7245400090779992064-7jaK?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ"
-                            class="project-btn" target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <!-- <img src="./images/P6.jpg" alt="Fire Detection"> -->
-                            <img src="./images/P7.jpg" alt="Fire Detection">
-                        </div>
-                        <h3>FIRE DETECTION 🔥</h3>
-                        <p>Advanced machine learning model for fire detection, trained with diverse data and tested on a
-                            wide range of images.</p>
-                        <a href="https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_machinelearning-datascience-firedetection-activity-7231342347614130177-xXhh?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ"
-                            class="project-btn" target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/P8.png" alt="Fall Detection">
-                        </div>
-                        <h3>FALL DETECTION 🛡️</h3>
-                        <p>Intelligent fall detection system combining keypoint analysis and speed measurement for
-                            real-time proactive alerts.</p>
-                        <a href="https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_machinelearning-datascience-falldetection-activity-7235328480496824320-CBkZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ"
-                            class="project-btn" target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/P9.jpg" alt="Capgemini Project">
-                        </div>
-                        <h3>WEB APPLICATION - TECHNICAL QUALIFICATION 💻🚀</h3>
-                        <p>Development of a web application for the technical qualification of new recruits at
-                            Capgemini, as part of my internship and defense at HESTIM.</p>
-                        <a href="https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_stage-capgemini-hestim-activity-7222753022815211522-kmqO?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ"
-                            class="project-btn" target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/P3.png" alt="Payment Service">
-                        </div>
-                        <h3>PAYMENT SERVICE 💳 - SPRING BOOT & STRIPE </h3>
-                        <p>A secure and efficient payment service developed with Spring Boot and integrated with Stripe
-                            for smooth online transaction management.⚡</p>
-                        <a href="https://github.com/ZouhairSA/Payment_Service" class="project-btn" target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-                    <div class="certification-card">
-                        <div class="certification-img">
-                            <img src="./images/P2.png" alt="E-commerce Website">
-                        </div>
-                        <h3>E-COMMERCE WEBSITE 🛍️</h3>
-                        <p>Discover our modern and intuitive e-commerce website designed to offer a smooth and pleasant
-                            shopping experience 🛒✨</p>
-                        <br>
-                        <a href="https://e-commerce-website-master.vercel.app/" class="project-btn" target="_blank">
-                            View Project <i class="uil uil-github"></i>
-                        </a>
-                    </div>
-                </div>
+                <div class="certifications-container" id="projectsGrid"></div>
 
                 <div class="project-modal" id="projectModal" hidden>
                     <div class="project-modal__overlay" data-close-modal></div>
@@ -567,12 +269,12 @@
                             </div>
 
                             <div class="project-modal__body">
-                                <span class="project-modal__eyebrow">Project Details</span>
+                                <span class="project-modal__eyebrow" data-i18n="projects.modalLabel">Project Details</span>
                                 <h2 id="projectModalTitle"></h2>
                                 <div class="project-modal__text" id="projectModalText"></div>
                                 <div class="project-modal__actions">
                                     <a id="projectModalLink" class="project-btn" href="#" target="_blank" rel="noopener noreferrer">
-                                        View Project <i class="uil uil-arrow-up-right"></i>
+                                        <span data-i18n="projects.viewProject">View Project</span> <i class="uil uil-arrow-up-right"></i>
                                     </a>
                                 </div>
                             </div>
@@ -580,111 +282,48 @@
                     </div>
                 </div>
             </section>
-            <!-- -------------- CONTACT BOX ---------------- -->
 
-            <!-- <section class="section" id="contact">
-                <div class="top-header">
-                    <h1>Contact Me</h1>
-                    <span>Got an idea? Let's turn it into reality together! Reach out, and let's get started!</span>
-                </div>                
-                <div class="row">
-                    <div class="col">
-                        <div class="contact-info">
-                            <h2>Contact me <i class="uil uil-corner-right-down"></i></h2>
-                            <p><i class="uil uil-envelope"></i> Email: sabyoudzo@gmail.com</p>
-                            <p><i class="uil uil-phone"></i> Tel: + 212 664-505007</p>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="form-control" style="padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-                            <form id="contactForm" onsubmit="sendEmail(event)">
-                                <div class="form-inputs" style="margin-bottom: 15px; display: flex; justify-content: space-between;">
-                                    <input type="text" id="firstName" class="input-field" placeholder="First Name" required
-                                        style="width: 48%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px;">
-                                    <input type="text" id="lastName" class="input-field" placeholder="Last Name" required
-                                        style="width: 48%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px;">
-                                </div>
-                                <div class="form-inputs" style="margin-bottom: 15px;">
-                                    <input type="email" id="email" class="input-field" placeholder="Email" required
-                                        style="width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px;">
-                                </div>
-                                <div class="text-area" style="margin-bottom: 15px;">
-                                    <textarea id="message" placeholder="Message" required
-                                        style="width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px; height: 150px;"></textarea>
-                                </div>
-                                <div class="form-button" style="text-align: center;">
-                                    <button type="submit" class="btn" style="background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
-                                        Send <i class="uil uil-message" style="margin-left: 8px;"></i>
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                                        
-                </div>
-                
-            </section> -->
             <section class="section" id="contact">
                 <div class="top-header">
-                    <h1>Contact Me</h1>
-                    <span>Got an idea? Let's turn it into reality together! Reach out, and let's get started!</span>
+                    <h1 data-i18n="contact.title">Contact Me</h1>
+                    <span data-i18n="contact.subtitle">Got an idea? Let's build something meaningful together.</span>
                 </div>
-                <div class="row"
-                    style="display: flex; justify-content: space-between; align-items: stretch; gap: 20px;">
-                    <!-- Contact Info Section -->
-                    <div class="col" style="flex: 1; display: flex;">
-                        <div class="contact-info-container"
-                            style="padding: 20px; width: 100%; display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-                            <div class="contact-info">
-                                <h2>Contact me <i class="uil uil-corner-right-down"></i></h2>
-                                <p><i class="uil uil-envelope"></i> Email: sabyoudzo@gmail.com</p>
-                                <p><i class="uil uil-phone"></i> Tel: + 212 645 848 502</p>
-                            </div>
+
+                <div class="row contact-layout">
+                    <div class="col">
+                        <div class="contact-info">
+                            <h2><span data-i18n="contact.cardTitle">Contact me</span> <i class="uil uil-corner-right-down"></i></h2>
+                            <p><i class="uil uil-envelope"></i> sabyoudzo@gmail.com</p>
+                            <p><i class="uil uil-phone"></i> +212 645 848 502</p>
+                            <p><i class="uil uil-map-marker"></i> Casablanca, Morocco</p>
                         </div>
                     </div>
 
-                    <!-- Form Section -->
-                    <div class="col" style="flex: 1; display: flex;">
-                        <div class="form-control"
-                            style="padding: 20px; width: 100%; display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-                            <form id="contactForm" onsubmit="sendEmail(event)"
-                                style="display: flex; flex-direction: column; height: 100%;">
-                                <div class="form-inputs"
-                                    style="margin-bottom: 15px; display: flex; justify-content: space-between;">
-                                    <input type="text" id="firstName" class="input-field" placeholder="First Name"
-                                        required
-                                        style="width: 48%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px;">
-                                    <input type="text" id="lastName" class="input-field" placeholder="Last Name"
-                                        required
-                                        style="width: 48%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px;">
+                    <div class="col">
+                        <div class="contact-panel">
+                            <form id="contactForm" class="form-control">
+                                <div class="form-inputs">
+                                    <input type="text" id="firstName" class="input-field" data-i18n-placeholder="form.firstName" placeholder="First Name" required>
+                                    <input type="text" id="lastName" class="input-field" data-i18n-placeholder="form.lastName" placeholder="Last Name" required>
                                 </div>
-                                <div class="form-inputs" style="margin-bottom: 15px;">
-                                    <input type="email" id="email" class="input-field" placeholder="Email" required
-                                        style="width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px;">
+                                <div class="form-inputs form-inputs--single">
+                                    <input type="email" id="email" class="input-field" data-i18n-placeholder="form.email" placeholder="Email" required>
                                 </div>
-                                <div class="text-area" style="margin-bottom: 15px; flex-grow: 1;">
-                                    <textarea id="message" placeholder="Message" required
-                                        style="width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px; height: 100%; min-height: 150px;"></textarea>
+                                <div class="text-area">
+                                    <textarea id="message" data-i18n-placeholder="form.message" placeholder="Message" required></textarea>
                                 </div>
-                                <div class="form-button" style="text-align: center; margin-top: 15px;">
-                                    <button type="submit" class="btn"
-                                        style="background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
-                                        Send <i class="uil uil-message" style="margin-left: 8px;"></i>
+                                <div class="form-button">
+                                    <button type="submit" class="btn">
+                                        <span data-i18n="actions.send">Send</span> <i class="uil uil-message"></i>
                                     </button>
                                 </div>
                             </form>
                         </div>
                     </div>
-                    <!-- Form Section -->
-
-
                 </div>
             </section>
-
         </main>
 
-
-        <!-- --------------- FOOTER --------------- -->
         <footer>
             <div class="top-footer">
                 <p>SABYOUD ZOHAIR</p>
@@ -692,70 +331,48 @@
             <div class="middle-footer">
                 <ul class="footer-menu">
                     <li class="footer_menu_list">
-                        <a href="#home">Home</a>
+                        <a href="#home" data-i18n="nav.home">Home</a>
                     </li>
                     <li class="footer_menu_list">
-                        <a href="#about">About</a>
+                        <a href="#about" data-i18n="nav.about">About</a>
                     </li>
                     <li class="footer_menu_list">
-                        <a href="#projects">Projects</a>
+                        <a href="#projects" data-i18n="nav.projects">Projects</a>
                     </li>
                     <li class="footer_menu_list">
-                        <a href="#contact">Contact</a>
+                        <a href="#contact" data-i18n="nav.contact">Contact</a>
                     </li>
                 </ul>
             </div>
             <div class="footer-social-icons">
                 <div class="icon">
-                    <a href="https://www.credly.com/users/sabyoud-zohair" target="_blank">
+                    <a href="https://www.credly.com/users/sabyoud-zohair" target="_blank" rel="noopener noreferrer">
                         <i class="uil uil-award"></i>
-
                     </a>
                 </div>
                 <div class="icon">
-                    <a href="https://www.linkedin.com/in/sabyoud-zohair-a5635920a/" target="_blank">
+                    <a href="https://www.linkedin.com/in/sabyoud-zohair-a5635920a/" target="_blank" rel="noopener noreferrer">
                         <i class="uil uil-linkedin-alt"></i>
                     </a>
                 </div>
                 <div class="icon">
-                    <a href="https://github.com/ZouhairSA" target="_blank">
+                    <a href="https://github.com/ZouhairSA" target="_blank" rel="noopener noreferrer">
                         <i class="uil uil-github-alt"></i>
                     </a>
                 </div>
             </div>
         </footer>
-
     </div>
 
-    <!-- ----- TYPING JS SCRIPT ----- -->
     <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-
-    <!-- ----- SCROLL REVEAL JS SCRIPT ----- -->
     <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!-- ----- MAIN JS SCRIPT ----- -->
     <script src="./main.js"></script>
-
-    <!-- Add SweetAlert2 JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.32/sweetalert2.all.min.js"></script>
-
-
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
-    <!-- <script type="text/javascript">
-        (function () {
-            emailjs.init({
-                publicKey: "Yyz-LscvwgtXpCYjU",
-            });
-        })();
-    </script> -->
-
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
-        // Obtenir l'adresse IP publique du visiteur
-        fetch('https://api.ipify.org?format=json')
-            .then(response => response.json())
-            .then(data => {
-                // Préparer les données du visiteur
+        fetch("https://api.ipify.org?format=json")
+            .then((response) => response.json())
+            .then((data) => {
                 const visitorData = {
                     ip: data.ip,
                     url: window.location.href,
@@ -763,15 +380,15 @@
                     date: new Date().toLocaleString()
                 };
 
-                // Envoyer les données au webhook n8n
-                fetch('https://zohairs.app.n8n.cloud/webhook/track', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                fetch("https://zohairs.app.n8n.cloud/webhook/track", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(visitorData)
                 });
+            })
+            .catch(() => {
             });
     </script>
-
 </body>
 
 </html>

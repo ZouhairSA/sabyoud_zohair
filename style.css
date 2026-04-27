@@ -70,6 +70,38 @@
         color: var(--first-color);
     }
 
+    .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .lang-switch {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 999px;
+        background: rgba(110, 87, 224, 0.08);
+    }
+
+    .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-color-second);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 8px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+        background: var(--first-color);
+        color: #fff;
+    }
+
 
 
     [data-theme="dark"] footer {
@@ -627,7 +659,7 @@
     }
 
     .certification-card.is-clickable::before {
-        content: "Click for details";
+        content: attr(data-hint);
         position: absolute;
         top: 16px;
         right: 16px;
@@ -986,6 +1018,18 @@
         overflow: hidden;
     }
 
+    .contact-layout {
+        align-items: stretch;
+    }
+
+    .contact-panel {
+        width: 100%;
+        padding: 24px;
+        background: var(--color-white);
+        border-radius: 18px;
+        box-shadow: 1px 8px 10px 2px var(--first-shadow-color);
+    }
+
     .contact-info>h2 {
         color: var(--color-white);
         margin-bottom: 20px;
@@ -1025,6 +1069,14 @@
     .form-inputs {
         display: flex;
         gap: 10px;
+        width: 100%;
+    }
+
+    .form-inputs .input-field {
+        flex: 1;
+    }
+
+    .form-inputs--single .input-field {
         width: 100%;
     }
 
@@ -1077,6 +1129,21 @@
     .form-control::placeholder {
         color: #aaa;
         /* Couleur du placeholder */
+    }
+
+    [data-theme="dark"] .contact-panel {
+        background: #2d2d2d;
+    }
+
+    [data-theme="dark"] .input-field,
+    [data-theme="dark"] textarea {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    [data-theme="dark"] .input-field::placeholder,
+    [data-theme="dark"] textarea::placeholder {
+        color: rgba(255, 255, 255, 0.65);
     }
 
     /* ----- FOOTER BOX ----- */
@@ -1163,6 +1230,10 @@
             flex-direction: column;
         }
 
+        .nav-controls {
+            flex-direction: row;
+        }
+
         .nav-menu-btn {
             display: flex;
             align-items: center;
@@ -1215,7 +1286,8 @@
         }
 
         .about-info,
-        .contact-info {
+        .contact-info,
+        .contact-panel {
             width: 100%;
         }
 
@@ -1268,5 +1340,9 @@
 
         .input-field {
             width: 100%;
+        }
+
+        .lang-switch {
+            margin-top: 8px;
         }
     }
