@@ -271,7 +271,7 @@ let typedInstance = null;
 let activeProjectIndex = null;
 
 function downloadCV() {
-  window.location.href = "/pdf/Zohair_Sabyoud_AI_Engineer.pdf";
+  window.location.href = "/pdf/My_Resume_Zouhair_SABYOUD.pdf";
 }
 
 function myMenuFunction() {
