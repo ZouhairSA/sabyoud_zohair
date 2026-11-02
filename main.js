@@ -271,7 +271,7 @@ let typedInstance = null;
 let activeProjectIndex = null;
 
 function downloadCV() {
-  window.location.href = "/pdf/My_Resume_zohair.pdf";
+  window.location.href = "/pdf/New/Sabyoud Zohair.pdf";
 }
 
 function myMenuFunction() {
