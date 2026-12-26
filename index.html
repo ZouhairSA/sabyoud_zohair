@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./assets/unicons/css/line.css">
-    <link rel="stylesheet" href="./style.css?v=20261226-25">
+    <link rel="stylesheet" href="./style.css?v=20261226-26">
     <link rel="icon" type="image/png" href="./images/me.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.32/sweetalert2.min.css">
     <title>Zohair Sabyoud | IT Infrastructure & Cybersecurity Engineer</title>
@@ -375,6 +375,43 @@
                         <p class="terminal-hint" id="terminalHint"><span data-i18n="terminal.hint">Type</span> <kbd>help</kbd> <span data-i18n="terminal.hintEnd">to see available commands · ↑/↓ history · Tab autocomplete</span></p>
                     </div>
                 </div>
+
+                <section class="network-intel" id="networkIntel" aria-labelledby="networkIntelTitle">
+                    <div class="network-intel__heading">
+                        <div>
+                            <span class="eyebrow" data-i18n="network.eyebrow">07 / VISITOR SESSION</span>
+                            <h2 id="networkIntelTitle" data-i18n="network.title">Live network intelligence</h2>
+                            <p data-i18n="network.subtitle">A local view of the network and browser used for this visit.</p>
+                        </div>
+                        <button class="network-refresh" id="networkRefresh" type="button" aria-label="Refresh network lookup" data-i18n-aria-label="network.refreshLabel">
+                            <i class="uil uil-sync" aria-hidden="true"></i><span data-i18n="network.refresh">Refresh scan</span>
+                        </button>
+                    </div>
+
+                    <div class="network-console" aria-live="polite" aria-busy="true">
+                        <div class="network-console__bar">
+                            <span class="network-console__path"><i class="uil uil-shield-check" aria-hidden="true"></i> session://visitor/network</span>
+                            <span class="network-state" id="networkState"><i></i><b data-i18n="network.scanning">SCANNING</b></span>
+                        </div>
+                        <div class="network-scanline" aria-hidden="true"></div>
+                        <div class="network-console__body">
+                            <div class="network-ip-card">
+                                <span class="network-label" data-i18n="network.publicIp">PUBLIC IP ADDRESS</span>
+                                <strong id="networkIp" class="network-ip" data-i18n="network.loading">Establishing secure lookup…</strong>
+                                <span class="network-location" id="networkLocation">—</span>
+                            </div>
+                            <div class="network-facts">
+                                <article class="network-fact"><span data-i18n="network.region">REGION</span><b id="networkRegion">—</b></article>
+                                <article class="network-fact"><span data-i18n="network.countryCode">COUNTRY CODE</span><b id="networkCountryCode">—</b></article>
+                                <article class="network-fact"><span data-i18n="network.isp">NETWORK / ISP</span><b id="networkIsp">—</b></article>
+                                <article class="network-fact"><span data-i18n="network.timezone">TIME ZONE</span><b id="networkTimezone">—</b></article>
+                                <article class="network-fact"><span data-i18n="network.browser">BROWSER</span><b id="networkBrowser">—</b></article>
+                                <article class="network-fact"><span data-i18n="network.os">OPERATING SYSTEM</span><b id="networkOs">—</b></article>
+                            </div>
+                        </div>
+                        <p class="network-disclaimer"><i class="uil uil-info-circle" aria-hidden="true"></i><span data-i18n="network.disclaimer">Location is an approximate IP-based estimate, not a physical address. The lookup is requested directly from IPWho and shown only in this browser; this portfolio does not save or receive the visitor's IP.</span></p>
+                    </div>
+                </section>
             </section>
 
             <section class="section" id="contact">

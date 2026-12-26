@@ -11,6 +11,24 @@ const translations = {
     "terminal.inputLabel": "Enter a terminal command",
     "terminal.hint": "Type",
     "terminal.hintEnd": "to see available commands · ↑/↓ history · Tab autocomplete",
+    "network.eyebrow": "07 / VISITOR SESSION",
+    "network.title": "Live network intelligence",
+    "network.subtitle": "A local view of the network and browser used for this visit.",
+    "network.refresh": "Refresh scan",
+    "network.scanning": "SCANNING",
+    "network.online": "SESSION ONLINE",
+    "network.unavailable": "LOOKUP UNAVAILABLE",
+    "network.publicIp": "PUBLIC IP ADDRESS",
+    "network.loading": "Establishing secure lookup…",
+    "network.region": "REGION",
+    "network.countryCode": "COUNTRY CODE",
+    "network.isp": "NETWORK / ISP",
+    "network.timezone": "TIME ZONE",
+    "network.browser": "BROWSER",
+    "network.os": "OPERATING SYSTEM",
+    "network.disclaimer": "Location is an approximate IP-based estimate, not a physical address. The lookup is requested directly from IPWho and shown only in this browser; this portfolio does not save or receive the visitor's IP.",
+    "network.failed": "Lookup unavailable",
+    "network.refreshLabel": "Refresh network lookup",
     "actions.downloadCv": "Download CV",
     "actions.theme": "Theme",
     "actions.hireMe": "Hire Me",
@@ -49,6 +67,24 @@ const translations = {
   },
   fr: {
     "nav.home": "Accueil",
+    "network.eyebrow": "07 / SESSION VISITEUR",
+    "network.title": "Intelligence réseau en direct",
+    "network.subtitle": "Vue locale du réseau et du navigateur utilisés pendant cette visite.",
+    "network.refresh": "Relancer l’analyse",
+    "network.scanning": "ANALYSE EN COURS",
+    "network.online": "SESSION ACTIVE",
+    "network.unavailable": "RECHERCHE INDISPONIBLE",
+    "network.publicIp": "ADRESSE IP PUBLIQUE",
+    "network.loading": "Recherche sécurisée en cours…",
+    "network.region": "RÉGION",
+    "network.countryCode": "CODE PAYS",
+    "network.isp": "RÉSEAU / FOURNISSEUR",
+    "network.timezone": "FUSEAU HORAIRE",
+    "network.browser": "NAVIGATEUR",
+    "network.os": "SYSTÈME D’EXPLOITATION",
+    "network.disclaimer": "La localisation est une estimation approximative fondée sur l’IP, pas une adresse physique. La recherche est envoyée directement à IPWho et affichée uniquement dans ce navigateur ; ce portfolio ne sauvegarde ni ne reçoit l’IP du visiteur.",
+    "network.failed": "Recherche indisponible",
+    "network.refreshLabel": "Relancer la recherche réseau",
     "nav.about": "À propos",
     "nav.education": "Formation",
     "nav.projects": "Projets",
@@ -477,6 +513,13 @@ function applyTranslations() {
     const key = element.getAttribute("data-i18n-placeholder");
     if (translations[currentLanguage][key]) {
       element.setAttribute("placeholder", translations[currentLanguage][key]);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    const key = element.getAttribute("data-i18n-aria-label");
+    if (translations[currentLanguage][key]) {
+      element.setAttribute("aria-label", translations[currentLanguage][key]);
     }
   });
 
@@ -1103,6 +1146,102 @@ function initInteractiveTerminal() {
   });
 }
 
+function initNetworkIntelligence() {
+  const panel = document.getElementById("networkIntel");
+  if (!panel) return;
+
+  const refreshButton = document.getElementById("networkRefresh");
+  const consolePanel = panel.querySelector(".network-console");
+  const stateLabel = document.querySelector("#networkState b");
+  const ipLabel = document.getElementById("networkIp");
+  let activeRequest;
+  const unavailable = "—";
+
+  const localBrowser = () => {
+    const userAgent = navigator.userAgent || "";
+    const brands = navigator.userAgentData?.brands?.map((item) => item.brand) || [];
+    const browser = brands.find((brand) => /Edge|Opera|Chrome/i.test(brand))
+      || (/Edg\//.test(userAgent) ? "Microsoft Edge"
+        : /OPR\//.test(userAgent) ? "Opera"
+          : /Firefox\//.test(userAgent) ? "Firefox"
+            : /Chrome\//.test(userAgent) ? "Chrome"
+              : /Safari\//.test(userAgent) ? "Safari" : "Browser");
+    const platform = navigator.userAgentData?.platform || navigator.platform || "";
+    const os = /iPhone|iPad|iPod/i.test(userAgent) ? "iOS"
+      : /Android/i.test(userAgent) ? "Android"
+        : /Windows/i.test(platform + userAgent) ? "Windows"
+          : /Mac/i.test(platform + userAgent) ? "macOS"
+            : /Linux/i.test(platform + userAgent) ? "Linux" : "Operating system";
+    return { browser, os };
+  };
+
+  const setFact = (id, value) => {
+    document.getElementById(id).textContent = value || unavailable;
+  };
+
+  const setStatus = (key) => {
+    stateLabel.dataset.i18n = key;
+    stateLabel.textContent = translations[currentLanguage][key];
+    document.getElementById("networkState").classList.toggle("is-error", key === "network.unavailable");
+  };
+
+  const scan = async () => {
+    activeRequest?.abort();
+    const controller = new AbortController();
+    activeRequest = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    const { browser, os } = localBrowser();
+    setFact("networkBrowser", browser);
+    setFact("networkOs", os);
+    setStatus("network.scanning");
+    consolePanel.setAttribute("aria-busy", "true");
+    refreshButton.disabled = true;
+    refreshButton.classList.add("is-scanning");
+    ipLabel.removeAttribute("data-i18n");
+    ipLabel.textContent = translations[currentLanguage]["network.loading"];
+
+    try {
+      const response = await fetch("https://ipwho.is/", {
+        method: "GET",
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("Lookup service returned an error");
+      const data = await response.json();
+      if (!data.success || !data.ip) throw new Error(data.message || "Lookup failed");
+
+      setFact("networkIp", data.ip);
+      setFact("networkLocation", [data.city, data.region, data.country].filter(Boolean).join(", "));
+      setFact("networkRegion", data.region);
+      setFact("networkCountryCode", data.country_code?.toUpperCase());
+      setFact("networkIsp", data.connection?.isp);
+      setFact("networkTimezone", data.timezone?.id || Intl.DateTimeFormat().resolvedOptions().timeZone);
+      setStatus("network.online");
+    } catch (error) {
+      if (activeRequest !== controller) return;
+      setStatus("network.unavailable");
+      setFact("networkIp", translations[currentLanguage]["network.failed"]);
+      setFact("networkLocation", unavailable);
+      setFact("networkRegion", unavailable);
+      setFact("networkCountryCode", unavailable);
+      setFact("networkIsp", unavailable);
+      setFact("networkTimezone", Intl.DateTimeFormat().resolvedOptions().timeZone || unavailable);
+    } finally {
+      window.clearTimeout(timeout);
+      if (activeRequest !== controller) return;
+      consolePanel.setAttribute("aria-busy", "false");
+      refreshButton.disabled = false;
+      refreshButton.classList.remove("is-scanning");
+    }
+  };
+
+  refreshButton.addEventListener("click", scan);
+  scan();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   initTheme();
   applyTranslations();
@@ -1116,5 +1255,6 @@ document.addEventListener("DOMContentLoaded", function () {
   initPointerFeedback();
   initPremiumInteractions();
   initInteractiveTerminal();
+  initNetworkIntelligence();
   scrollActive();
 });
