@@ -29,6 +29,16 @@ const translations = {
     "network.disclaimer": "Location is an approximate IP-based estimate, not a physical address. The lookup is requested directly from IPWho and shown only in this browser; this portfolio does not save or receive the visitor's IP.",
     "network.failed": "Lookup unavailable",
     "network.refreshLabel": "Refresh network lookup",
+    "visitorLocation.label": "PRIVATE GPS · THIS DEVICE ONLY",
+    "visitorLocation.prompt": "Choose to reveal your current coordinates",
+    "visitorLocation.note": "Your browser asks permission first. This portfolio does not upload or save your location.",
+    "visitorLocation.action": "Use my location",
+    "visitorLocation.loading": "Requesting browser permission…",
+    "visitorLocation.accuracy": "Accuracy ±{meters} m · kept on this device",
+    "visitorLocation.denied": "Location permission was denied",
+    "visitorLocation.unavailable": "Location is unavailable on this device",
+    "visitorLocation.timeout": "Location request timed out. Try again.",
+    "visitorLocation.retry": "Refresh position",
     "actions.downloadCv": "Download CV",
     "actions.theme": "Theme",
     "actions.hireMe": "Hire Me",
@@ -85,6 +95,16 @@ const translations = {
     "network.disclaimer": "La localisation est une estimation approximative fondée sur l’IP, pas une adresse physique. La recherche est envoyée directement à IPWho et affichée uniquement dans ce navigateur ; ce portfolio ne sauvegarde ni ne reçoit l’IP du visiteur.",
     "network.failed": "Recherche indisponible",
     "network.refreshLabel": "Relancer la recherche réseau",
+    "visitorLocation.label": "GPS PRIVÉ · CET APPAREIL UNIQUEMENT",
+    "visitorLocation.prompt": "Autorisez l’accès pour afficher vos coordonnées",
+    "visitorLocation.note": "Votre navigateur demande d’abord l’autorisation. Ce portfolio n’envoie ni n’enregistre votre position.",
+    "visitorLocation.action": "Utiliser ma position",
+    "visitorLocation.loading": "Demande d’autorisation du navigateur…",
+    "visitorLocation.accuracy": "Précision ±{meters} m · conservée sur cet appareil",
+    "visitorLocation.denied": "L’autorisation de localisation a été refusée",
+    "visitorLocation.unavailable": "La position est indisponible sur cet appareil",
+    "visitorLocation.timeout": "La demande a expiré. Réessayez.",
+    "visitorLocation.retry": "Actualiser la position",
     "nav.about": "À propos",
     "nav.education": "Formation",
     "nav.projects": "Projets",
@@ -330,6 +350,7 @@ const projects = [
 
 let currentLanguage = localStorage.getItem("language") || "en";
 let typedInstance = null;
+let visitorLocationCoordinates = null;
 let activeProjectIndex = null;
 let projectFocusReturnTarget = null;
 
@@ -522,6 +543,8 @@ function applyTranslations() {
       element.setAttribute("aria-label", translations[currentLanguage][key]);
     }
   });
+
+  renderVisitorLocation(false);
 
   document.querySelectorAll(".lang-btn").forEach((button) => {
     button.classList.toggle("active", button.dataset.lang === currentLanguage);
@@ -1146,6 +1169,74 @@ function initInteractiveTerminal() {
   });
 }
 
+function renderVisitorLocation(animate = false) {
+  if (!visitorLocationCoordinates) return;
+  const value = document.getElementById("visitorLocationValue");
+  const detail = document.getElementById("visitorLocationDetail");
+  const button = document.getElementById("visitorLocationButton");
+  if (!value || !detail || !button) return;
+
+  const coordinateText = `${visitorLocationCoordinates.latitude.toFixed(5)}, ${visitorLocationCoordinates.longitude.toFixed(5)}`;
+  if (animate) {
+    value.replaceChildren(...Array.from(coordinateText, (character, index) => {
+      const letter = document.createElement("span");
+      letter.className = "visitor-location__char";
+      letter.style.setProperty("--char-index", String(index));
+      letter.textContent = character === " " ? "\u00a0" : character;
+      return letter;
+    }));
+  } else {
+    value.textContent = coordinateText;
+  }
+
+  detail.textContent = translations[currentLanguage]["visitorLocation.accuracy"]
+    .replace("{meters}", String(Math.round(visitorLocationCoordinates.accuracy)));
+  button.textContent = translations[currentLanguage]["visitorLocation.retry"];
+}
+
+function initVisitorLocation() {
+  const card = document.getElementById("visitorLocation");
+  const value = document.getElementById("visitorLocationValue");
+  const button = document.getElementById("visitorLocationButton");
+  if (!card || !value || !button) return;
+
+  button.addEventListener("click", () => {
+    value.removeAttribute("data-i18n");
+    value.textContent = translations[currentLanguage]["visitorLocation.loading"];
+    card.setAttribute("aria-busy", "true");
+    button.disabled = true;
+
+    if (!window.isSecureContext || !navigator.geolocation) {
+      value.dataset.i18n = "visitorLocation.unavailable";
+      value.textContent = translations[currentLanguage]["visitorLocation.unavailable"];
+      card.setAttribute("aria-busy", "false");
+      button.disabled = false;
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition((position) => {
+      visitorLocationCoordinates = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        accuracy: position.coords.accuracy
+      };
+      value.removeAttribute("data-i18n");
+      card.dataset.state = "ready";
+      renderVisitorLocation(true);
+      card.setAttribute("aria-busy", "false");
+      button.disabled = false;
+    }, (error) => {
+      const messageKey = error.code === 1 ? "visitorLocation.denied"
+        : error.code === 3 ? "visitorLocation.timeout" : "visitorLocation.unavailable";
+      value.dataset.i18n = messageKey;
+      value.textContent = translations[currentLanguage][messageKey];
+      card.dataset.state = "error";
+      card.setAttribute("aria-busy", "false");
+      button.disabled = false;
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
+}
+
 function initNetworkIntelligence() {
   const panel = document.getElementById("networkIntel");
   if (!panel) return;
@@ -1256,5 +1347,6 @@ document.addEventListener("DOMContentLoaded", function () {
   initPremiumInteractions();
   initInteractiveTerminal();
   initNetworkIntelligence();
+  initVisitorLocation();
   scrollActive();
 });
