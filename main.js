@@ -69,6 +69,17 @@ const translations = {
     "form.message": "Message",
     "alerts.success": "Message sent successfully!",
     "alerts.error": "Sending failed: ",
+    "form.invalid.title": "Please check your details",
+    "form.invalid.name": "Enter a name with 2–60 letters. Spaces, apostrophes and hyphens are allowed.",
+    "form.invalid.email": "Enter a valid email address so I can reply.",
+    "form.invalid.message": "Write a meaningful message with at least 3 words and 15 letters or numbers (maximum 3,000 characters).",
+    "alerts.sending": "Sending…",
+    "alerts.success.title": "Message sent!",
+    "alerts.success.body": "Thanks for reaching out. Your message was delivered, and I’ll get back to you soon.",
+    "alerts.error.title": "Message not sent",
+    "alerts.error.body": "The email service could not send your message. Please try again or use the email listed in the contact section.",
+    "alerts.emailUnavailable": "The email service is unavailable right now. Please try again later or use the email listed in the contact section.",
+    "alerts.close": "Close",
     typed: [
       "IT Infrastructure Engineer",
       "Cybersecurity & Cloud Security",
@@ -145,6 +156,17 @@ const translations = {
     "form.message": "Message",
     "alerts.success": "Message envoyé avec succès !",
     "alerts.error": "Échec de l’envoi : ",
+    "form.invalid.title": "Vérifiez les informations saisies",
+    "form.invalid.name": "Saisissez un nom de 2 à 60 lettres. Les espaces, apostrophes et traits d’union sont acceptés.",
+    "form.invalid.email": "Saisissez une adresse e-mail valide pour que je puisse vous répondre.",
+    "form.invalid.message": "Écrivez un message pertinent d’au moins 3 mots et 15 lettres ou chiffres (3 000 caractères maximum).",
+    "alerts.sending": "Envoi en cours…",
+    "alerts.success.title": "Message envoyé !",
+    "alerts.success.body": "Merci pour votre message. Il m’a bien été transmis et je vous répondrai bientôt.",
+    "alerts.error.title": "Message non envoyé",
+    "alerts.error.body": "Le service e-mail n’a pas pu envoyer votre message. Réessayez ou utilisez l’adresse indiquée dans la section contact.",
+    "alerts.emailUnavailable": "Le service e-mail est indisponible pour le moment. Réessayez plus tard ou utilisez l’adresse indiquée dans la section contact.",
+    "alerts.close": "Fermer",
     typed: [
       "Étudiant en génie informatique et IA",
       "Spécialiste cybersécurité, data et IA",
@@ -720,43 +742,136 @@ function initLanguageSwitch() {
   });
 }
 
-function initContactForm() {
-  if (!window.emailjs) {
-    return;
+function showContactNotice({ icon, title, text, success = false }) {
+  if (window.Swal?.fire) {
+    return window.Swal.fire({
+      icon,
+      title,
+      text,
+      customClass: {
+        popup: "portfolio-swal-popup",
+        title: "portfolio-swal-title",
+        htmlContainer: "portfolio-swal-copy",
+        confirmButton: "portfolio-swal-confirm"
+      },
+      buttonsStyling: false,
+      confirmButtonText: translations[currentLanguage]["alerts.close"],
+      showConfirmButton: !success,
+      timer: success ? 4800 : undefined,
+      timerProgressBar: success,
+      allowOutsideClick: true,
+      allowEscapeKey: true
+    });
   }
 
-  emailjs.init("hB9IstJutB0xpEhNu");
+  window.alert(`${title}\n\n${text}`);
+  return Promise.resolve();
+}
 
+function initContactForm() {
   const contactForm = document.getElementById("contactForm");
 
   if (!contactForm) {
     return;
   }
 
-  contactForm.addEventListener("submit", function (event) {
+  if (window.emailjs) {
+    window.emailjs.init("hB9IstJutB0xpEhNu");
+  }
+
+  contactForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const firstName = document.getElementById("firstName").value.trim();
-    const lastName = document.getElementById("lastName").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
+    const firstNameInput = document.getElementById("firstName");
+    const lastNameInput = document.getElementById("lastName");
+    const emailInput = document.getElementById("email");
+    const messageInput = document.getElementById("message");
+    const sendButton = contactForm.querySelector('button[type="submit"]');
+    const firstName = firstNameInput.value.trim().normalize("NFC");
+    const lastName = lastNameInput.value.trim().normalize("NFC");
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim().replace(/\s+/g, " ");
+    firstNameInput.value = firstName;
+    lastNameInput.value = lastName;
+    emailInput.value = email;
+    messageInput.value = message;
+    const namePattern = /^[\p{L}\p{M}][\p{L}\p{M} .'\u2019-]{0,58}[\p{L}\p{M}]$/u;
+    const messageWords = message.split(/\s+/).filter(Boolean);
+    const meaningfulCharacters = message.match(/[\p{L}\p{N}]/gu)?.length || 0;
+    const repeatedWord = /^(\p{L}{2,})(?:\s+\1){2,}$/iu.test(message);
 
-    emailjs.send("service_0xqe2oa", "template_kf76oy6", {
-      from_name: `${firstName} ${lastName}`.trim(),
-      from_email: email,
-      message: message,
-      to_name: "SABYOUD ZOHAIR",
-      reply_to: email,
-      to_email: "z.sabyoud@hestim.ma"
-    }).then(
-      function () {
-        alert(translations[currentLanguage]["alerts.success"]);
-        contactForm.reset();
-      },
-      function (error) {
-        alert(translations[currentLanguage]["alerts.error"] + error.text);
-      }
-    );
+    contactForm.querySelectorAll("input, textarea").forEach((field) => field.removeAttribute("aria-invalid"));
+
+    let invalidField;
+    let invalidMessage;
+    if (!namePattern.test(firstName)) {
+      invalidField = firstNameInput;
+      invalidMessage = translations[currentLanguage]["form.invalid.name"];
+    } else if (!namePattern.test(lastName)) {
+      invalidField = lastNameInput;
+      invalidMessage = translations[currentLanguage]["form.invalid.name"];
+    } else if (!emailInput.checkValidity() || !email) {
+      invalidField = emailInput;
+      invalidMessage = translations[currentLanguage]["form.invalid.email"];
+    } else if (message.length > 3000 || messageWords.length < 3 || meaningfulCharacters < 15 || repeatedWord) {
+      invalidField = messageInput;
+      invalidMessage = translations[currentLanguage]["form.invalid.message"];
+    }
+
+    if (invalidField) {
+      invalidField.setAttribute("aria-invalid", "true");
+      await showContactNotice({
+        icon: "warning",
+        title: translations[currentLanguage]["form.invalid.title"],
+        text: invalidMessage
+      });
+      invalidField.focus({ preventScroll: true });
+      return;
+    }
+
+    if (!window.emailjs?.send) {
+      await showContactNotice({
+        icon: "error",
+        title: translations[currentLanguage]["alerts.error.title"],
+        text: translations[currentLanguage]["alerts.emailUnavailable"]
+      });
+      return;
+    }
+
+    const submitLabel = sendButton.querySelector("span");
+    sendButton.disabled = true;
+    sendButton.classList.add("is-sending");
+    submitLabel.textContent = translations[currentLanguage]["alerts.sending"];
+
+    try {
+      await window.emailjs.send("service_0xqe2oa", "template_kf76oy6", {
+        from_name: `${firstName} ${lastName}`,
+        from_email: email,
+        message,
+        to_name: "SABYOUD ZOHAIR",
+        reply_to: email,
+        to_email: "z.sabyoud@hestim.ma"
+      });
+
+      contactForm.reset();
+      contactForm.querySelectorAll("input, textarea").forEach((field) => field.removeAttribute("aria-invalid"));
+      await showContactNotice({
+        icon: "success",
+        title: translations[currentLanguage]["alerts.success.title"],
+        text: translations[currentLanguage]["alerts.success.body"],
+        success: true
+      });
+    } catch (error) {
+      await showContactNotice({
+        icon: "error",
+        title: translations[currentLanguage]["alerts.error.title"],
+        text: translations[currentLanguage]["alerts.error.body"]
+      });
+    } finally {
+      sendButton.disabled = false;
+      sendButton.classList.remove("is-sending");
+      submitLabel.textContent = translations[currentLanguage]["actions.send"];
+    }
   });
 }
 

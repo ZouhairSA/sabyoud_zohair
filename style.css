@@ -1760,3 +1760,27 @@ html{scroll-padding-top:68px}
 @media(max-width:760px){#header{height:62px;min-height:62px;padding-inline:16px}#header .nav-name{font-size:18px}#header .nav-menu{top:62px;height:calc(100dvh - 62px);padding-inline:18px}#header .nav-menu-btn button{width:34px;height:34px}}
 @media(max-width:480px){#header .nav-button .btn{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;justify-content:center}#header .nav-button .btn span{display:none}#header .nav-button .btn i{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#header,#header .nav-link,#header .nav-link::before,#header .lang-btn,#header .nav-menu-btn button{transition:none!important}}
+
+/* Contact form validation and delivery feedback */
+#contactForm .input-field[aria-invalid="true"],#contactForm textarea[aria-invalid="true"]{border-color:#fb7185;box-shadow:0 0 0 3px rgba(251,113,133,.1)}
+#contactForm .input-field[aria-invalid="true"]:focus,#contactForm textarea[aria-invalid="true"]:focus{outline:2px solid rgba(251,113,133,.22);outline-offset:1px}
+#contactForm .form-button .btn.is-sending{position:relative;gap:10px;opacity:.82;cursor:wait}
+#contactForm .form-button .btn.is-sending:after{content:"";width:13px;height:13px;flex:0 0 13px;border:2px solid rgba(8,13,24,.24);border-top-color:#07121f;border-radius:50%;animation:contact-send-spin .72s linear infinite}
+.portfolio-swal-popup{width:min(420px,calc(100vw - 32px))!important;padding:28px 26px 24px!important;border:1px solid rgba(56,189,248,.24)!important;border-radius:17px!important;background:linear-gradient(145deg,#101b2a,#0b1421)!important;box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 40px rgba(56,189,248,.08)!important;animation:contact-popup-in .34s cubic-bezier(.2,.75,.25,1)!important}
+.portfolio-swal-title{padding:0!important;color:#eff7ff!important;font-family:"Manrope",Inter,"Segoe UI",sans-serif!important;font-size:22px!important;font-weight:750!important;letter-spacing:-.035em!important}
+.portfolio-swal-copy{margin:9px 0 0!important;color:#a7b7c9!important;font-family:"Manrope",Inter,"Segoe UI",sans-serif!important;font-size:13px!important;line-height:1.7!important}
+.portfolio-swal-confirm{min-height:38px;margin-top:16px;padding:0 17px;border:1px solid rgba(56,189,248,.4);border-radius:8px;background:#142b40;color:#e7f7ff;font:650 12px/1 "Manrope",Inter,"Segoe UI",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.portfolio-swal-confirm:hover{transform:translateY(-1px);border-color:#38bdf8;background:#1b3a52}
+.portfolio-swal-popup .swal2-icon{margin:0 auto 13px;transform:scale(.88)}
+.portfolio-swal-popup .swal2-success{border-color:#4ade80!important;color:#4ade80!important}
+.portfolio-swal-popup .swal2-success [class^="swal2-success-line"]{background-color:#4ade80!important}
+.portfolio-swal-popup .swal2-warning{border-color:#fbbf24!important;color:#fbbf24!important}
+.portfolio-swal-popup .swal2-error{border-color:#fb7185!important;color:#fb7185!important}
+.portfolio-swal-popup .swal2-timer-progress-bar{background:linear-gradient(90deg,#38bdf8,#4ade80)!important}
+[data-theme="light"] .portfolio-swal-popup{border-color:rgba(8,126,170,.2)!important;background:linear-gradient(145deg,#fff,#f3f8fc)!important;box-shadow:0 24px 75px rgba(15,23,42,.2)!important}
+[data-theme="light"] .portfolio-swal-title{color:#142033!important}
+[data-theme="light"] .portfolio-swal-copy{color:#536579!important}
+[data-theme="light"] .portfolio-swal-confirm{background:#e7f3f8;color:#15334a}
+@keyframes contact-popup-in{from{opacity:0;transform:translate3d(0,12px,0) scale(.975)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes contact-send-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.portfolio-swal-popup{animation:none!important}#contactForm .form-button .btn.is-sending:after{animation:none!important}}
