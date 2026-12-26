@@ -4,6 +4,6 @@ The portfolio is a static HTML, CSS, and JavaScript site. The workflow at `.gith
 
 For the first deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The expected site address is:
 
-<https://zouhairsa.github.io/portfolio/>
+<https://zouhairsa.github.io/sabyoud_zohair/>
 
 The workflow keeps the CV at a repository-relative URL, so its download works under the `/portfolio/` path. It excludes unused PDFs and personal image/video files from the Pages artifact.
