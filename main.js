@@ -760,7 +760,14 @@ function showContactNotice({ icon, title, text, success = false }) {
       timer: success ? 4800 : undefined,
       timerProgressBar: success,
       allowOutsideClick: true,
-      allowEscapeKey: true
+      allowEscapeKey: true,
+      didOpen: (popup) => {
+        popup.addEventListener("click", (event) => {
+          if (event.target.closest(".swal2-confirm") && !event.target.closest(".swal2-confirm").disabled) {
+            window.setTimeout(() => window.Swal.close(), 0);
+          }
+        });
+      }
     });
   }
 
