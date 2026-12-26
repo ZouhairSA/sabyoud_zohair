@@ -31,8 +31,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p _site
+          mkdir -p _site _site/assets
           cp index.html main.js style.css _site/
+          cp -R assets/unicons _site/assets/unicons
           while IFS= read -r file; do
             mkdir -p "_site/$(dirname "$file")"
             cp "$file" "_site/$file"

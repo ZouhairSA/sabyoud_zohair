@@ -6,4 +6,4 @@ For the first deployment, open the repository's **Settings → Pages** and set *
 
 <https://zouhairsa.github.io/sabyoud_zohair/>
 
-The workflow keeps the CV at a repository-relative URL, so its download works under the `/portfolio/` path. It excludes unused PDFs and personal image/video files from the Pages artifact.
+The workflow keeps the CV at a repository-relative URL, so its download works under the `/sabyoud_zohair/` path. It serves Unicons locally and excludes unused PDFs and personal image/video files from the Pages artifact.
