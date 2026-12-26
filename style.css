@@ -1651,15 +1651,7 @@ body.has-custom-cursor input,body.has-custom-cursor textarea,body.has-custom-cur
 @keyframes terminal-line-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @keyframes terminal-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 @keyframes terminal-online{0%,100%{opacity:.65}50%{opacity:1}}
-@media(min-width:901px){
-  #header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(16px,2vw,28px)}
-  #header .nav-menu{min-width:0;display:flex;justify-content:center}
-  #header .nav_menu_list{width:auto;min-width:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center;gap:clamp(14px,1.7vw,24px)}
-  #header .nav-link{display:inline-flex;align-items:center;margin:0;padding:8px 5px;font-size:clamp(11px,.9vw,13px);white-space:nowrap}
-  #header .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
-  #header .nav-controls,#header .nav-button{flex:0 0 auto}
-  #header .nav-button .btn{padding-inline:14px;font-size:12px}
-}
+@media(max-width:1100px){.nav_menu_list{gap:18px}.nav-link{font-size:12px}}
 @media(max-width:760px){.terminal-section{scroll-margin-top:74px}.terminal-bar{min-height:47px;padding:0 13px;gap:10px}.terminal-status{font-size:8px;letter-spacing:.04em}.terminal-body{padding:15px 13px 12px}.terminal-output{min-height:225px;max-height:320px;font-size:11px}.terminal-line--help{grid-template-columns:minmax(112px,145px) 1fr;gap:8px}.terminal-input-row{gap:7px;font-size:11px}.terminal-prompt{font-size:10px}.terminal-hint{font-size:9px}}
 @media(max-width:430px){.terminal-path{font-size:10px}.terminal-status{gap:5px}.terminal-status span,.terminal-status span+*{display:none}.terminal-line--help{grid-template-columns:1fr;gap:0;margin-bottom:5px}.terminal-line--help>span:nth-child(2){padding-left:10px;color:#8ba49a}.terminal-output{font-size:10.5px}.terminal-prompt{letter-spacing:-.04em}}
 [data-theme="light"] .terminal-window{border-color:rgba(8,126,170,.35);box-shadow:0 20px 50px rgba(15,23,42,.13),0 0 30px rgba(8,126,170,.05)}
