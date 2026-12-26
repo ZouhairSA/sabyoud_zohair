@@ -298,7 +298,13 @@ let activeProjectIndex = null;
 let projectFocusReturnTarget = null;
 
 function downloadCV() {
-  window.location.href = "/pdf/New/Sabyoud Zohair.pdf";
+  const cvLink = document.createElement("a");
+  cvLink.href = new URL("./pdf/New/Sabyoud Zohair.pdf", document.baseURI).href;
+  cvLink.download = "Sabyoud Zohair.pdf";
+  cvLink.hidden = true;
+  document.body.appendChild(cvLink);
+  cvLink.click();
+  cvLink.remove();
 }
 
 function myMenuFunction() {
@@ -1010,7 +1016,8 @@ function initInteractiveTerminal() {
       writeLink("Email · sabyoudzo@gmail.com", "mailto:sabyoudzo@gmail.com");
       writeLink("LinkedIn · linkedin.com/in/sabyoud-zohair-a5635920a", "https://www.linkedin.com/in/sabyoud-zohair-a5635920a/");
       writeLink("GitHub · github.com/ZouhairSA", "https://github.com/ZouhairSA");
-      writeLink("Portfolio · portfolio-self-eta-85.vercel.app", "https://portfolio-self-eta-85.vercel.app/");
+      const portfolioUrl = new URL("./", document.baseURI);
+      writeLink(`Portfolio · ${portfolioUrl.host}${portfolioUrl.pathname}`, portfolioUrl.href);
     },
     cv: () => {
       writeLine("Preparing the current portfolio CV for download…", "terminal-line--success");
