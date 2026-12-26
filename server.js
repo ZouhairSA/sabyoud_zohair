@@ -21,7 +21,10 @@ const mimeTypes = {
 };
 
 function sendResponse(response, statusCode, body, contentType) {
-  response.writeHead(statusCode, { "Content-Type": contentType });
+  response.writeHead(statusCode, {
+    "Content-Type": contentType,
+    "Cache-Control": "no-store"
+  });
   response.end(body);
 }
 

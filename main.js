@@ -2,23 +2,32 @@ const translations = {
   en: {
     "nav.home": "Home",
     "nav.about": "About",
+    "nav.education": "Education",
     "nav.projects": "Projects",
+    "nav.terminal": "Terminal",
     "nav.contact": "Contact",
+    "terminal.title": "Interactive terminal",
+    "terminal.subtitle": "Explore my professional profile through a Linux-inspired interactive terminal.",
+    "terminal.inputLabel": "Enter a terminal command",
+    "terminal.hint": "Type",
+    "terminal.hintEnd": "to see available commands · ↑/↓ history · Tab autocomplete",
     "actions.downloadCv": "Download CV",
+    "actions.theme": "Theme",
     "actions.hireMe": "Hire Me",
     "actions.scrollDown": "Scroll Down",
     "actions.send": "Send",
     "hero.prefix": "I'm",
-    "hero.description": "Computer Science and AI Engineering Student | Specialized in Cybersecurity, Data, and AI | Full Stack Web Developer | Passionate about technological innovation and solving complex challenges.",
-    "about.title": "My introduction",
-    "about.description": "Computer Science and AI Engineering student specialized in Cybersecurity, Data, and AI. I build reliable web, cloud, and AI solutions with a strong focus on performance, security, and real-world impact.",
+    "hero.focus": "Infrastructure · Security · Cloud",
+    "hero.description": "IT Infrastructure Engineer specializing in cybersecurity, cloud infrastructure and systems administration. I design secure, resilient environments and explore the intersection of cloud security, AI and data.",
+    "about.title": "Engineering secure infrastructure",
+    "about.description": "IT Infrastructure Engineer specializing in cybersecurity, cloud infrastructure and systems administration. I build and study secure, resilient environments, with additional interests in artificial intelligence and data engineering.",
     "skills.backend": "Backend",
     "skills.cybersecurity": "Cybersecurity",
     "skills.aiData": "AI & Data",
     "skills.devops": "DevOps & Cloud",
     "skills.database": "Database",
     "projects.title": "Projects",
-    "projects.subtitle": "Selected work across cybersecurity, AI, and full-stack engineering.",
+    "projects.subtitle": "Selected engineering work across infrastructure security, cloud systems, and applied AI.",
     "projects.modalLabel": "Project Details",
     "projects.viewProject": "View Project",
     "projects.readDetails": "Read Details",
@@ -33,22 +42,31 @@ const translations = {
     "alerts.success": "Message sent successfully!",
     "alerts.error": "Sending failed: ",
     typed: [
-      "Computer Science and AI Engineering Student",
-      "Cybersecurity, Data, and AI Specialist",
-      "Full Stack Developer"
+      "IT Infrastructure Engineer",
+      "Cybersecurity & Cloud Security",
+      "Systems & Network Administration"
     ]
   },
   fr: {
     "nav.home": "Accueil",
     "nav.about": "À propos",
+    "nav.education": "Formation",
     "nav.projects": "Projets",
+    "nav.terminal": "Terminal",
     "nav.contact": "Contact",
+    "terminal.title": "Terminal interactif",
+    "terminal.subtitle": "Explorez mon profil professionnel dans un terminal interactif inspiré de Linux.",
+    "terminal.inputLabel": "Saisissez une commande du terminal",
+    "terminal.hint": "Tapez",
+    "terminal.hintEnd": "pour voir les commandes · ↑/↓ historique · Tab autocomplétion",
     "actions.downloadCv": "Télécharger le CV",
+    "actions.theme": "Thème",
     "actions.hireMe": "Me contacter",
     "actions.scrollDown": "Défiler",
     "actions.send": "Envoyer",
     "hero.prefix": "Je suis",
-    "hero.description": "Étudiant en génie informatique et intelligence artificielle | Spécialisé en cybersécurité, data et IA | Développeur full stack | Passionné par l’innovation technologique et la résolution de problèmes complexes.",
+    "hero.focus": "Infrastructure · Cybersécurité · Cloud",
+    "hero.description": "Ingénieur en infrastructure informatique spécialisé en cybersécurité, infrastructure cloud et administration système. Je conçois des environnements sécurisés et résilients, avec un intérêt complémentaire en intelligence artificielle.",
     "about.title": "Mon profil",
     "about.description": "Étudiant en génie informatique et intelligence artificielle, spécialisé en cybersécurité, data et IA. Je conçois des solutions web, cloud et IA fiables avec un fort accent sur la performance, la sécurité et l’impact concret.",
     "skills.backend": "Backend",
@@ -82,6 +100,7 @@ const translations = {
 const projects = [
   {
     image: "./images/HoneyPot.png",
+    technologies: ["AWS", "Cowrie", "ELK Stack", "Python"],
     icon: "uil-linkedin",
     link: "https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_cybersecurity-soc-honeypot-ugcPost-7454563464531935232-eW26?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ",
     title: {
@@ -105,6 +124,7 @@ const projects = [
   },
   {
     image: "./images/Fire_ML_Ops_AWS.png",
+    technologies: ["YOLO", "Flask", "Docker", "GitHub Actions", "AWS"],
     icon: "uil-linkedin",
     link: "https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_mlops-iaenproduction-computervision-activity-7412455158074335232-K3bt?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ",
     title: {
@@ -128,6 +148,7 @@ const projects = [
   },
   {
     image: "./images/M1.jpg",
+    technologies: ["AWS", "Suricata", "Wazuh", "ELK Stack"],
     icon: "uil-linkedin",
     link: "https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_cybersecurity-soc-wazuh-activity-7383464373119512576-eanz?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ",
     title: {
@@ -151,6 +172,7 @@ const projects = [
   },
   {
     image: "./images/S8_Ttriche.png",
+    technologies: ["Object Detection", "React", "MongoDB", "Firebase"],
     icon: "uil-linkedin",
     link: "https://www.linkedin.com/in/sabyoud-zohair-a5635920a/",
     title: {
@@ -174,6 +196,7 @@ const projects = [
   },
   {
     image: "./images/images01.png",
+    technologies: ["MediaPipe", "PyQt5", "Arduino"],
     icon: "uil-external-link-alt",
     link: "https://lnkd.in/e3W9tDYV",
     title: {
@@ -197,6 +220,7 @@ const projects = [
   },
   {
     image: "./images/P4.png",
+    technologies: ["Computer Vision", "Crowd Detection", "Real-Time Analysis"],
     icon: "uil-linkedin",
     link: "https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_computervision-crowddetection-ai-activity-7245400090779992064-7jaK?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ",
     title: {
@@ -220,6 +244,7 @@ const projects = [
   },
   {
     image: "./images/P3.png",
+    technologies: ["Spring Boot", "Stripe"],
     icon: "uil-github",
     link: "https://github.com/ZouhairSA/Payment_Service",
     title: {
@@ -243,6 +268,7 @@ const projects = [
   },
   {
     image: "./images/P9.jpg",
+    technologies: ["Web Application", "Technical Qualification"],
     icon: "uil-linkedin",
     link: "https://www.linkedin.com/posts/sabyoud-zohair-a5635920a_stage-capgemini-hestim-activity-7222753022815211522-kmqO?utm_source=share&utm_medium=member_desktop&rcm=ACoAADUW26IBTHW2-JTWVVjn89fDbC8K9TC-0AQ",
     title: {
@@ -269,6 +295,7 @@ const projects = [
 let currentLanguage = localStorage.getItem("language") || "en";
 let typedInstance = null;
 let activeProjectIndex = null;
+let projectFocusReturnTarget = null;
 
 function downloadCV() {
   window.location.href = "/pdf/New/Sabyoud Zohair.pdf";
@@ -276,7 +303,8 @@ function downloadCV() {
 
 function myMenuFunction() {
   const menuBtn = document.getElementById("myNavMenu");
-  menuBtn.className = menuBtn.className === "nav-menu" ? "nav-menu responsive" : "nav-menu";
+  const isOpen = menuBtn.classList.toggle("responsive");
+  document.querySelector(".nav-menu-btn button")?.setAttribute("aria-expanded", String(isOpen));
 }
 
 window.onscroll = function () {
@@ -301,40 +329,64 @@ function headerShadow() {
   }
 }
 
-const sr = ScrollReveal({
-  origin: "top",
-  distance: "80px",
-  duration: 2000,
-  reset: true
-});
+function initRevealAnimations() {
+  const revealTargets = document.querySelectorAll(
+    ".featured-text-card, .featured-name, .featured-text-info, .featured-text-btn, .social_icons, .featured-image, .top-header, .about-info, .tools-category, .focus-grid article, .academic-card, .timeline-item, .expertise-grid article, .certification-card, .credential-grid>a, .contact-info, .contact-panel"
+  );
 
-sr.reveal(".featured-text-card", {});
-sr.reveal(".featured-name", { delay: 100 });
-sr.reveal(".featured-text-info", { delay: 200 });
-sr.reveal(".featured-text-btn", { delay: 200 });
-sr.reveal(".social_icons", { delay: 200 });
-sr.reveal(".featured-image", { delay: 300 });
-sr.reveal(".top-header", {});
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    revealTargets.forEach((element) => element.classList.add("reveal-visible"));
+    return;
+  }
 
-const srLeft = ScrollReveal({
-  origin: "left",
-  distance: "80px",
-  duration: 2000,
-  reset: true
-});
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
 
-srLeft.reveal(".about-info", { delay: 100 });
-srLeft.reveal(".contact-info", { delay: 100 });
+  revealTargets.forEach((element, index) => {
+    element.classList.add("is-revealed");
+    element.style.transitionDelay = `${Math.min(index % 5, 4) * 55}ms`;
+    observer.observe(element);
+  });
+}
 
-const srRight = ScrollReveal({
-  origin: "right",
-  distance: "80px",
-  duration: 2000,
-  reset: true
-});
+function initPortfolioMotion() {
+  const root = document.documentElement;
+  const heroVisual = document.querySelector(".hero-visual");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-srRight.reveal(".tools-section", { delay: 100 });
-srRight.reveal(".contact-panel", { delay: 100 });
+  const updateProgress = () => {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+    root.style.setProperty("--page-progress", String(Math.min(1, Math.max(0, progress))));
+  };
+
+  updateProgress();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+
+  if (!heroVisual || reduceMotion.matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    return;
+  }
+
+  heroVisual.addEventListener("pointermove", (event) => {
+    const bounds = heroVisual.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    heroVisual.style.setProperty("--pointer-x", `${x * 8}px`);
+    heroVisual.style.setProperty("--pointer-y", `${y * 8}px`);
+  }, { passive: true });
+
+  heroVisual.addEventListener("pointerleave", () => {
+    heroVisual.style.setProperty("--pointer-x", "0px");
+    heroVisual.style.setProperty("--pointer-y", "0px");
+  }, { passive: true });
+}
 
 const sections = document.querySelectorAll("section[id]");
 
@@ -364,9 +416,11 @@ window.addEventListener("scroll", scrollActive);
 function toggleTheme() {
   const themeIcon = document.getElementById("theme-icon");
   const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  const themeButton = document.querySelector(".theme-toggle");
 
   document.documentElement.setAttribute("data-theme", nextTheme);
   localStorage.setItem("theme", nextTheme);
+  themeButton?.setAttribute("aria-pressed", String(nextTheme === "light"));
 
   if (themeIcon) {
     themeIcon.className = nextTheme === "dark" ? "uil uil-moon" : "uil uil-sun";
@@ -374,10 +428,12 @@ function toggleTheme() {
 }
 
 function initTheme() {
-  const savedTheme = localStorage.getItem("theme") || "light";
+  const savedTheme = localStorage.getItem("theme") === "light" ? "light" : "dark";
   const themeIcon = document.getElementById("theme-icon");
+  const themeButton = document.querySelector(".theme-toggle");
 
   document.documentElement.setAttribute("data-theme", savedTheme);
+  themeButton?.setAttribute("aria-pressed", String(savedTheme === "light"));
 
   if (themeIcon) {
     themeIcon.className = savedTheme === "dark" ? "uil uil-moon" : "uil uil-sun";
@@ -385,6 +441,9 @@ function initTheme() {
 }
 
 function initTypedText() {
+  if (!document.querySelector(".typedText") || !window.Typed) {
+    return;
+  }
   if (typedInstance) {
     typedInstance.destroy();
   }
@@ -437,7 +496,8 @@ function renderProjects() {
     return `
       <article class="certification-card is-clickable" data-project-index="${index}" data-hint="${hint}" tabindex="0" role="button" aria-label="${title}">
         <div class="certification-img">
-          <img src="${project.image}" alt="${title}">
+          <img src="${project.image}" alt="${title}" loading="lazy" decoding="async" onerror="this.closest('.certification-img').classList.add('image-missing'); this.remove()">
+          <span class="project-image-badge"><i class="uil ${project.icon}" aria-hidden="true"></i> PROJECT ${String(index + 1).padStart(2, "0")}</span>
         </div>
         <h3>${title}</h3>
         <p>${shortText}</p>
@@ -454,18 +514,27 @@ function openProjectModal(index) {
   const modal = document.getElementById("projectModal");
   const modalTitle = document.getElementById("projectModalTitle");
   const modalImage = document.getElementById("projectModalImage");
+  const modalMedia = modal.querySelector(".project-modal__media");
+  const modalSummary = document.getElementById("projectModalSummary");
+  const modalTech = document.getElementById("projectModalTech");
+  const modalIndex = document.getElementById("projectModalIndex");
   const modalText = document.getElementById("projectModalText");
   const modalLink = document.getElementById("projectModalLink");
   const project = projects[index];
 
-  if (!modal || !modalTitle || !modalImage || !modalText || !modalLink || !project) {
+  if (!modal || !modalTitle || !modalImage || !modalSummary || !modalTech || !modalIndex || !modalText || !modalLink || !project) {
     return;
   }
 
   activeProjectIndex = index;
+  projectFocusReturnTarget = document.querySelector(`.certification-card[data-project-index="${index}"]`);
   modalTitle.textContent = project.title[currentLanguage];
   modalImage.src = project.image;
   modalImage.alt = project.title[currentLanguage];
+  modalMedia?.style.setProperty("--project-image", `url("${project.image}")`);
+  modalSummary.textContent = project.short[currentLanguage];
+  modalIndex.textContent = `${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
+  modalTech.innerHTML = project.technologies.map((technology) => `<span>${technology}</span>`).join("");
   modalText.innerHTML = project.details[currentLanguage].map((paragraph) => `<p>${paragraph}</p>`).join("");
   modalLink.href = project.link;
   modal.hidden = false;
@@ -482,6 +551,8 @@ function closeProjectModal() {
   modal.hidden = true;
   document.body.classList.remove("modal-open");
   activeProjectIndex = null;
+  projectFocusReturnTarget?.focus();
+  projectFocusReturnTarget = null;
 }
 
 function refreshOpenModal() {
@@ -534,8 +605,28 @@ function initProjectModal() {
   modalClose.addEventListener("click", closeProjectModal);
 
   document.addEventListener("keydown", (event) => {
-    if (!modal.hidden && event.key === "Escape") {
+    if (modal.hidden) {
+      return;
+    }
+
+    if (event.key === "Escape") {
       closeProjectModal();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusable = [...modal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter((element) => element.offsetParent !== null);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 }
@@ -573,12 +664,13 @@ function initContactForm() {
   contactForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const name = document.getElementById("firstName").value.trim();
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName = document.getElementById("lastName").value.trim();
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
 
     emailjs.send("service_0xqe2oa", "template_kf76oy6", {
-      from_name: name,
+      from_name: `${firstName} ${lastName}`.trim(),
       from_email: email,
       message: message,
       to_name: "SABYOUD ZOHAIR",
@@ -596,6 +688,414 @@ function initContactForm() {
   });
 }
 
+function initPointerFeedback() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  document.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || event.target.closest(".pointer-feedback")) {
+      return;
+    }
+
+    const ripple = document.createElement("span");
+    ripple.className = "pointer-feedback";
+    ripple.setAttribute("aria-hidden", "true");
+    ripple.style.left = `${event.clientX}px`;
+    ripple.style.top = `${event.clientY}px`;
+    document.body.appendChild(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  }, { passive: true });
+}
+
+function initPremiumInteractions() {
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!finePointer.matches || reduceMotion.matches) return;
+
+  const cursorDot = document.createElement("span");
+  const cursorRing = document.createElement("span");
+  cursorDot.className = "custom-cursor custom-cursor--dot";
+  cursorRing.className = "custom-cursor custom-cursor--ring";
+  cursorDot.setAttribute("aria-hidden", "true");
+  cursorRing.setAttribute("aria-hidden", "true");
+  document.body.append(cursorRing, cursorDot);
+  document.body.classList.add("has-custom-cursor");
+
+  let pointerX = window.innerWidth / 2;
+  let pointerY = window.innerHeight / 2;
+  let ringX = pointerX;
+  let ringY = pointerY;
+  let frame = 0;
+
+  const moveCursor = (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (!frame) frame = requestAnimationFrame(followPointer);
+  };
+
+  const followPointer = () => {
+    cursorDot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
+    document.body.style.setProperty("--mouse-x", `${pointerX}px`);
+    document.body.style.setProperty("--mouse-y", `${pointerY}px`);
+    ringX += (pointerX - ringX) * 0.72;
+    ringY += (pointerY - ringY) * 0.72;
+    cursorRing.style.transform = `translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%)`;
+    if (Math.abs(pointerX - ringX) + Math.abs(pointerY - ringY) > 0.2) {
+      frame = requestAnimationFrame(followPointer);
+    } else {
+      frame = 0;
+    }
+  };
+
+  document.addEventListener("pointermove", moveCursor, { passive: true });
+  document.addEventListener("pointerover", (event) => {
+    const target = event.target.closest("a, button, .certification-card, .tool-item, .visual-node, input, textarea, select, [role='button']");
+    cursorRing.classList.toggle("is-interactive", Boolean(target));
+    cursorRing.classList.toggle("is-text", Boolean(target?.matches("input, textarea, select")));
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => {
+    cursorDot.classList.add("is-hidden");
+    cursorRing.classList.add("is-hidden");
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+  });
+  document.addEventListener("pointerenter", () => {
+    cursorDot.classList.remove("is-hidden");
+    cursorRing.classList.remove("is-hidden");
+  });
+
+  const projectsGrid = document.getElementById("projectsGrid");
+  const magneticFrames = new WeakMap();
+  let projectFrame = 0;
+  let pendingProjectPointer = null;
+  let activeProjectCard = null;
+  let activeProjectBounds = null;
+  const resetCard = (card) => {
+    card.classList.remove("is-pointer-hover");
+    card.style.setProperty("--tilt-x", "0deg");
+    card.style.setProperty("--tilt-y", "0deg");
+  };
+  const moveMagnetic = (button, event) => {
+    if (!button.classList.contains("is-magnetic-active")) button.classList.add("is-magnetic-active");
+    let state = magneticFrames.get(button);
+    if (!state) {
+      state = { frame: 0, x: 0, y: 0 };
+      magneticFrames.set(button, state);
+    }
+    state.x = event.clientX;
+    state.y = event.clientY;
+    if (state.frame) return;
+    state.frame = requestAnimationFrame(() => {
+      state.frame = 0;
+      const bounds = button.getBoundingClientRect();
+      button.style.setProperty("--magnetic-x", `${(state.x - (bounds.left + bounds.width / 2)) * 0.1}px`);
+      button.style.setProperty("--magnetic-y", `${(state.y - (bounds.top + bounds.height / 2)) * 0.1}px`);
+    });
+  };
+  const resetMagnetic = (button) => {
+    const state = magneticFrames.get(button);
+    if (state?.frame) cancelAnimationFrame(state.frame);
+    if (state) state.frame = 0;
+    button.classList.remove("is-magnetic-active");
+    button.style.setProperty("--magnetic-x", "0px");
+    button.style.setProperty("--magnetic-y", "0px");
+  };
+
+  projectsGrid?.addEventListener("pointermove", (event) => {
+    pendingProjectPointer = { target: event.target, x: event.clientX, y: event.clientY };
+    if (projectFrame) return;
+    projectFrame = requestAnimationFrame(() => {
+      projectFrame = 0;
+      const pointer = pendingProjectPointer;
+      if (!pointer) return;
+      const card = pointer.target.closest(".certification-card");
+      if (!card) return;
+      if (activeProjectCard !== card) {
+        activeProjectCard = card;
+        activeProjectBounds = card.getBoundingClientRect();
+      }
+      const x = (pointer.x - activeProjectBounds.left) / activeProjectBounds.width;
+      const y = (pointer.y - activeProjectBounds.top) / activeProjectBounds.height;
+      if (!card.classList.contains("is-pointer-hover")) card.classList.add("is-pointer-hover");
+      card.style.setProperty("--tilt-x", `${(0.5 - y) * 4}deg`);
+      card.style.setProperty("--tilt-y", `${(x - 0.5) * 5}deg`);
+      card.style.setProperty("--light-x", `${x * 100}%`);
+      card.style.setProperty("--light-y", `${y * 100}%`);
+      const button = pointer.target.closest(".project-btn");
+      if (button) moveMagnetic(button, pointer);
+    });
+  }, { passive: true });
+  projectsGrid?.addEventListener("pointerout", (event) => {
+    const card = event.target.closest(".certification-card");
+    if (card && !card.contains(event.relatedTarget)) {
+      resetCard(card);
+      if (activeProjectCard === card) {
+        activeProjectCard = null;
+        activeProjectBounds = null;
+        pendingProjectPointer = null;
+      }
+    }
+    const button = event.target.closest(".project-btn");
+    if (button && !button.contains(event.relatedTarget)) resetMagnetic(button);
+  }, { passive: true });
+
+  document.querySelectorAll(".featured-text-btn .btn, .about-btn .btn, .nav-button .btn, #projectModalLink, .contact-panel .btn, .social_icons .icon").forEach((button) => {
+    button.classList.add("magnetic-target");
+    button.addEventListener("pointermove", (event) => moveMagnetic(button, event), { passive: true });
+    button.addEventListener("pointerleave", () => resetMagnetic(button), { passive: true });
+  });
+}
+
+function initInteractiveTerminal() {
+  const terminal = document.getElementById("interactiveTerminal");
+  const form = document.getElementById("terminalForm");
+  const input = document.getElementById("terminalInput");
+  const output = document.getElementById("terminalOutput");
+  if (!terminal || !form || !input || !output) return;
+
+  const commandHistory = [];
+  const categories = [
+    { name: "Infrastructure & Systems", terms: ["Systems administration", "Network foundations", "Secure platform operations"] },
+    { name: "Networking & Security", terms: ["Networking", "Cybersecurity", "Cyberdefense", "Information security"] },
+    { name: "Cybersecurity & SOC", terms: ["Kali Linux", "Metasploit", "Wireshark", "Wazuh", "Suricata", "ELK Stack", "Cowrie", "Security monitoring"] },
+    { name: "Cloud & DevOps", terms: ["AWS", "Docker", "Kubernetes", "GitHub Actions", "CI/CD"] },
+    { name: "AI & Machine Learning", terms: ["Python", "PyTorch", "TensorFlow", "Scikit-learn", "Pandas", "YOLO", "MediaPipe", "Computer vision", "MLOps"] },
+    { name: "Database Administration", terms: ["MySQL", "MongoDB", "Firebase", "SQL Server"] }
+  ];
+  const certifications = [
+    "Huawei HCIA-Security — Huawei",
+    "Huawei HCIA-Cloud Computing — Huawei",
+    "AWS Academy Graduate: Cloud Data Pipeline Builder — AWS Academy",
+    "Red Hat RH104 — Red Hat",
+    "Google Project Management — Google"
+  ];
+  const experience = [
+    "Hexcel | Final-year project, Feb–Jul 2026 — Daily Management System digitization with React, TypeScript, ASP.NET Core, SQL Server, Kafka and Docker.",
+    "HESTIM | AI internship, Apr–Jul 2025 — Suspicious behavior detection in surveillance video using AI and computer vision.",
+    "Capgemini | Internship project — Web application for technical qualification of new recruits."
+  ];
+  const education = [
+    "ISTA | 2021–2023 — Specialized Technician in Digital Development, Web Full Stack option.",
+    "HESTIM | 2023–2026 — State Engineer degree in Computer Engineering, Big Data and Artificial Intelligence.",
+    "INSA Hauts-de-France / UPHF | 2024–2026 — Master in Networks and Telecommunications, Cyberdefense and Information Security. Parallel double degree."
+  ];
+  const helpItems = [
+    ["help", "Show the command list"], ["about", "Professional profile"], ["skills", "Technical skills by category"],
+    ["projects", "List projects; use projects <name> for details"], ["projects --open <name>", "Open a project reference"],
+    ["experience", "Professional experience"], ["education", "Academic background"], ["certifications", "Credentials in this portfolio"],
+    ["contact", "Clickable contact and social links"], ["cv", "Download the current CV"], ["whoami", "Short professional identity"],
+    ["neofetch", "Portfolio system information"], ["history", "Commands from this session"], ["echo <text>", "Print text safely"],
+    ["date", "Browser-local date and time"], ["banner", "Display the profile banner"], ["social", "Show social profiles"],
+    ["github", "Open GitHub profile"], ["linkedin", "Open LinkedIn profile"], ["clear", "Clear terminal output"], ["reset", "Reset terminal session"]
+  ];
+  const commandNames = helpItems.map(([name]) => name.split(" ")[0]);
+
+  const writeLine = (text = "", className = "") => {
+    const line = document.createElement("div");
+    line.className = `terminal-line${className ? ` ${className}` : ""}`;
+    line.textContent = String(text);
+    output.appendChild(line);
+    output.scrollTop = output.scrollHeight;
+    return line;
+  };
+  const writeLink = (label, href) => {
+    const line = writeLine("", "terminal-line--link");
+    const anchor = document.createElement("a");
+    anchor.textContent = label;
+    anchor.href = href;
+    if (/^https:\/\//i.test(href)) {
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+    }
+    line.appendChild(anchor);
+    output.scrollTop = output.scrollHeight;
+  };
+  const writePrompt = (command) => {
+    const line = writeLine("", "terminal-line--command");
+    const prompt = document.createElement("span");
+    prompt.className = "terminal-line__prompt";
+    prompt.textContent = "zohair@portfolio:~$ ";
+    const text = document.createElement("span");
+    text.textContent = command;
+    line.append(prompt, text);
+  };
+  const tokenize = (value) => value.match(/"[^\"]*"|'[^']*'|\S+/g)?.map((part) => part.replace(/^("|')|("|')$/g, "")) || [];
+  const openExternal = (url) => window.open(url, "_blank", "noopener,noreferrer");
+  const projectName = (project) => project.title[currentLanguage] || project.title.en;
+  const findProject = (query) => {
+    const normalized = query.toLocaleLowerCase();
+    return projects.find((project) => [project.title.en, project.title.fr, project.title.en.replace(/[^a-z0-9]+/gi, "-")]
+      .some((name) => name.toLocaleLowerCase().includes(normalized) || name.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").includes(normalized.replace(/\s+/g, "-"))));
+  };
+  const levenshtein = (left, right) => {
+    const row = Array.from({ length: right.length + 1 }, (_, index) => index);
+    for (let i = 1; i <= left.length; i += 1) {
+      let diagonal = row[0];
+      row[0] = i;
+      for (let j = 1; j <= right.length; j += 1) {
+        const above = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (left[i - 1] === right[j - 1] ? 0 : 1));
+        diagonal = above;
+      }
+    }
+    return row[right.length];
+  };
+
+  const handlers = {
+    help: () => {
+      writeLine("AVAILABLE COMMANDS", "terminal-line--heading");
+      helpItems.forEach(([name, description]) => {
+        const line = writeLine("", "terminal-line--help");
+        const command = document.createElement("span");
+        command.textContent = name;
+        const detail = document.createElement("span");
+        detail.textContent = description;
+        line.append(command, detail);
+      });
+    },
+    about: () => {
+      writeLine("Name: Zohair Sabyoud");
+      writeLine("Position: IT Infrastructure Engineer");
+      writeLine("Specializations: Cybersecurity, Cloud Security, Systems Administration, Networking, AI and MLOps");
+      writeLine("I design secure, resilient environments and build practical infrastructure, security and AI projects.");
+    },
+    whoami: () => writeLine("IT Infrastructure Engineer focused on cybersecurity, cloud security, systems administration and applied AI.", "terminal-line--success"),
+    skills: (args) => {
+      const categoryIndex = args.findIndex((value) => value.toLowerCase() === "--category");
+      const filter = categoryIndex >= 0 ? args.slice(categoryIndex + 1).join(" ").toLowerCase() : "";
+      const matching = filter ? categories.filter((category) => category.name.toLowerCase().includes(filter)) : categories;
+      if (!matching.length) {
+        writeLine(`No skill category matches “${filter}”. Try: skills --category cloud`, "terminal-line--error");
+        return;
+      }
+      matching.forEach((category) => {
+        writeLine(`[ ${category.name.toUpperCase()} ]`, "terminal-line--heading");
+        writeLine(category.terms.join("  ·  "));
+      });
+    },
+    projects: (args) => {
+      if (args[0] === "--open") {
+        const query = args.slice(1).join(" ");
+        const project = query && findProject(query);
+        if (!project) {
+          writeLine("Project not found. Use projects --list to see available names.", "terminal-line--error");
+          return;
+        }
+        writeLine(`Opening project reference: ${projectName(project)}`, "terminal-line--success");
+        openExternal(project.link);
+        return;
+      }
+      if (args.length && args[0] !== "--list") {
+        const project = findProject(args.join(" "));
+        if (!project) {
+          writeLine("Project not found. Use projects --list to see available names.", "terminal-line--error");
+          return;
+        }
+        writeLine(projectName(project), "terminal-line--heading");
+        writeLine(project.short[currentLanguage] || project.short.en);
+        writeLine(`Technologies: ${project.technologies.join(" · ")}`);
+        project.details[currentLanguage].forEach((detail) => writeLine(`• ${detail}`));
+        writeLine(`Open reference with: projects --open ${project.title.en}`);
+        return;
+      }
+      projects.forEach((project, index) => writeLine(`${String(index + 1).padStart(2, "0")}  ${projectName(project)}`, "terminal-line--project"));
+      writeLine("Inspect a project with: projects <name>");
+    },
+    experience: () => experience.forEach((item) => writeLine(`• ${item}`)),
+    education: () => education.forEach((item) => writeLine(`• ${item}`)),
+    certifications: () => certifications.forEach((item) => writeLine(`• ${item}`)),
+    contact: () => {
+      writeLine("CONTACT & PROFILES", "terminal-line--heading");
+      writeLink("Email · sabyoudzo@gmail.com", "mailto:sabyoudzo@gmail.com");
+      writeLink("LinkedIn · linkedin.com/in/sabyoud-zohair-a5635920a", "https://www.linkedin.com/in/sabyoud-zohair-a5635920a/");
+      writeLink("GitHub · github.com/ZouhairSA", "https://github.com/ZouhairSA");
+      writeLink("Portfolio · portfolio-self-eta-85.vercel.app", "https://portfolio-self-eta-85.vercel.app/");
+    },
+    cv: () => {
+      writeLine("Preparing the current portfolio CV for download…", "terminal-line--success");
+      downloadCV();
+    },
+    neofetch: () => {
+      ["       .----.       ZOHAIR@PORTFOLIO", "      / .--. \\      ----------------", "     / /    \\ \\     USER: Zohair Sabyoud", "     | |    | |     ROLE: IT Infrastructure Engineer", "     \\ \\    / /     FOCUS: Cybersecurity & Cloud Security", "      '.__.'       ENVIRONMENT: Portfolio Terminal", "                    STATUS: ONLINE"].forEach((line) => writeLine(line, "terminal-line--neofetch"));
+    },
+    history: () => commandHistory.forEach((command, index) => writeLine(`${String(index + 1).padStart(2, "0")}  ${command}`)),
+    echo: (_args, raw) => writeLine(raw.trim().slice(4).trimStart()),
+    date: () => writeLine(new Date().toLocaleString(), "terminal-line--success"),
+    banner: () => ["╔══════════════════════════════╗", "║      ZOHAIR SABYOUD          ║", "║  IT INFRASTRUCTURE ENGINEER  ║", "╚══════════════════════════════╝"].forEach((line) => writeLine(line, "terminal-line--banner")),
+    social: () => handlers.contact(),
+    github: () => {
+      writeLine("Opening GitHub profile…", "terminal-line--success");
+      openExternal("https://github.com/ZouhairSA");
+    },
+    linkedin: () => {
+      writeLine("Opening LinkedIn profile…", "terminal-line--success");
+      openExternal("https://www.linkedin.com/in/sabyoud-zohair-a5635920a/");
+    },
+    clear: () => output.replaceChildren(),
+    reset: () => {
+      commandHistory.length = 0;
+      output.replaceChildren();
+      writeLine("Session reset. SYSTEM ONLINE.", "terminal-line--success");
+    }
+  };
+
+  writeLine("[  OK  ] Initializing portfolio profile terminal", "terminal-line--boot");
+  writeLine("[  OK  ] Loading verified projects, skills and credentials", "terminal-line--boot");
+  writeLine("[  OK  ] Secure command registry ready — type help", "terminal-line--boot");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const raw = input.value.trim();
+    if (!raw) return;
+    writePrompt(raw);
+    commandHistory.push(raw);
+    const tokens = tokenize(raw);
+    const command = tokens.shift()?.toLowerCase();
+    const handler = Object.prototype.hasOwnProperty.call(handlers, command) ? handlers[command] : null;
+    if (handler) {
+      handler(tokens, raw);
+    } else {
+      const guess = Object.keys(handlers).map((name) => [name, levenshtein(command || "", name)]).sort((a, b) => a[1] - b[1])[0];
+      writeLine(`Command not found: ${command}. Type help to see available commands.${guess && guess[1] <= 2 ? ` Did you mean “${guess[0]}”?` : ""}`, "terminal-line--error");
+    }
+    input.value = "";
+    input.dataset.historyIndex = String(commandHistory.length);
+    output.scrollTop = output.scrollHeight;
+  });
+
+  input.addEventListener("keydown", (event) => {
+    let historyIndex = Number(input.dataset.historyIndex || commandHistory.length);
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      historyIndex = Math.max(0, historyIndex - 1);
+      input.dataset.historyIndex = String(historyIndex);
+      input.value = commandHistory[historyIndex] || "";
+      input.setSelectionRange(input.value.length, input.value.length);
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      historyIndex = Math.min(commandHistory.length, historyIndex + 1);
+      input.dataset.historyIndex = String(historyIndex);
+      input.value = commandHistory[historyIndex] || "";
+      input.setSelectionRange(input.value.length, input.value.length);
+    } else if (event.key === "Tab") {
+      event.preventDefault();
+      const parts = input.value.split(/\s+/);
+      const prefix = parts[0].toLowerCase();
+      const matches = [...new Set(commandNames)].filter((name) => name.startsWith(prefix));
+      if (matches.length === 1) input.value = `${matches[0]} `;
+      else if (matches.length > 1) writeLine(matches.join("   "), "terminal-line--hint");
+    }
+  });
+
+  terminal.addEventListener("click", (event) => {
+    if (!event.target.closest("a, button")) input.focus({ preventScroll: true });
+  });
+  document.querySelector('a[href="#terminal"]')?.addEventListener("click", () => {
+    window.setTimeout(() => input.focus({ preventScroll: true }), 180);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   initTheme();
   applyTranslations();
@@ -604,5 +1104,10 @@ document.addEventListener("DOMContentLoaded", function () {
   initLanguageSwitch();
   initProjectModal();
   initContactForm();
+  initRevealAnimations();
+  initPortfolioMotion();
+  initPointerFeedback();
+  initPremiumInteractions();
+  initInteractiveTerminal();
   scrollActive();
 });

@@ -5,30 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=20261226-20">
     <link rel="icon" type="image/png" href="./images/me.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.32/sweetalert2.min.css">
-    <title>Zohair Sabyoud | Cybersecurity, Data & AI Engineer</title>
+    <title>Zohair Sabyoud | IT Infrastructure & Cybersecurity Engineer</title>
 
     <meta name="description"
-        content="Zohair Sabyoud - Cybersecurity, Data and AI Engineering student. Portfolio showcasing projects in security, cloud, AI and full stack development.">
+        content="Zohair Sabyoud is an IT Infrastructure Engineer focused on cybersecurity, cloud security, systems administration, and applied AI. Explore selected engineering projects and get in touch.">
 
     <meta name="keywords"
-        content="Zohair Sabyoud, Cybersecurity Engineer, AI Engineer, Portfolio, Data, Cloud, AWS, Full Stack Developer">
+        content="Zohair Sabyoud, IT Infrastructure Engineer, Cybersecurity, Cloud Security, AWS, SOC, SIEM, Systems Administration">
 
     <meta name="author" content="Zohair Sabyoud">
 
     <meta name="robots" content="index, follow">
-    <meta name="description"
-        content="Zohair Sabyoud - Cybersecurity, Data and AI Engineering Student. Portfolio, projects, and experience in Full Stack and Security.">
+    <meta name="theme-color" content="#080d18">
 </head>
 
 <body>
     <div class="container">
         <nav id="header">
             <div class="nav-logo">
-                <p class="nav-name">Zohair Sabyoud</p>
-                <span>.</span>
+                <a class="nav-name" href="#home">ZS<span>.</span></a>
             </div>
 
             <div class="nav-menu" id="myNavMenu">
@@ -42,7 +40,15 @@
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
+                        <a href="#education" class="nav-link" data-i18n="nav.education">Education</a>
+                        <div class="circle"></div>
+                    </li>
+                    <li class="nav_list">
                         <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+                        <div class="circle"></div>
+                    </li>
+                    <li class="nav_list">
+                        <a href="#terminal" class="nav-link" data-i18n="nav.terminal">Terminal</a>
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
@@ -54,9 +60,9 @@
                             <button type="button" class="lang-btn active" data-lang="en">EN</button>
                             <button type="button" class="lang-btn" data-lang="fr">FR</button>
                         </div>
-                        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
-                            <i id="theme-icon" class="uil uil-sun"></i>
-                        </button>
+                        <!-- <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle color theme" aria-pressed="false">
+                            <span data-i18n="actions.theme">Theme</span>
+                        </button> -->
                     </li>
                 </ul>
             </div>
@@ -68,33 +74,33 @@
             </div>
 
             <div class="nav-menu-btn">
-                <i class="uil uil-bars" onclick="myMenuFunction()"></i>
+                <button type="button" aria-label="Toggle navigation" aria-controls="myNavMenu" aria-expanded="false" onclick="myMenuFunction()"><i class="uil uil-bars"></i></button>
             </div>
         </nav>
 
         <main class="wrapper">
             <section class="featured-box" id="home">
                 <div class="featured-text">
-                    <div class="featured-text-card">
-                        <span>SABYOUD ZOHAIR</span>
-                    </div>
+                    <div class="featured-text-card"><i class="uil uil-shield-check" aria-hidden="true"></i><span data-i18n="hero.focus">Infrastructure · Security · Cloud</span></div>
 
                     <div class="featured-name">
-                        <p><span data-i18n="hero.prefix">I'm</span> <span class="typedText"></span></p>
+                        <p class="hero-name" aria-label="Zohair Sabyoud"><span class="hero-name__word" aria-hidden="true"><span class="hero-name__letter" style="--letter-index:0">Z</span><span class="hero-name__letter" style="--letter-index:1">o</span><span class="hero-name__letter" style="--letter-index:2">h</span><span class="hero-name__letter" style="--letter-index:3">a</span><span class="hero-name__letter" style="--letter-index:4">i</span><span class="hero-name__letter" style="--letter-index:5">r</span></span><span class="hero-name__word" aria-hidden="true"><span class="hero-name__letter" style="--letter-index:6">S</span><span class="hero-name__letter" style="--letter-index:7">a</span><span class="hero-name__letter" style="--letter-index:8">b</span><span class="hero-name__letter" style="--letter-index:9">y</span><span class="hero-name__letter" style="--letter-index:10">o</span><span class="hero-name__letter" style="--letter-index:11">u</span><span class="hero-name__letter" style="--letter-index:12">d</span></span></p>
                     </div>
 
                     <div class="featured-text-info">
                         <p data-i18n="hero.description">
-                            Computer Science Engineer specialized in Cybersecurity, Cloud Computing, AI & Data Engineering | IT Infrastructure & Security Enthusiast | Building secure and intelligent solutions
+                            IT Infrastructure Engineer specializing in cybersecurity, cloud infrastructure and systems administration. I design secure, resilient environments and explore the intersection of cloud security, AI and data.
                         </p>
                     </div>
 
                     <div class="featured-text-btn">
-                        <a href="#contact" class="btn blue-btn" data-i18n="actions.hireMe">Hire Me</a>
+                        <a href="#projects" class="btn blue-btn"><span>Explore projects</span><i class="uil uil-arrow-down-right"></i></a>
                         <button class="btn" type="button" onclick="downloadCV()">
                             <span data-i18n="actions.downloadCv">Download CV</span> <i class="uil uil-file-alt"></i>
                         </button>
                     </div>
+
+                    <div class="hero-meta"><span><i class="uil uil-map-marker"></i> Casablanca, Morocco</span><span><i class="uil uil-server-network"></i> IT Infrastructure Engineer</span></div>
 
                     <div class="social_icons">
                         <div class="icon">
@@ -118,9 +124,7 @@
                 </div>
 
                 <div class="featured-image">
-                    <div class="image">
-                        <img src="./images/me.jpg" alt="Zohair portrait">
-                    </div>
+                    <div class="hero-visual"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><img src="./images/me.jpg" alt="Portrait of Zohair Sabyoud"></div><span class="visual-node node-cloud"><i class="uil uil-cloud"></i></span><span class="visual-node node-shield"><i class="uil uil-shield-check"></i></span><span class="visual-node node-server"><i class="uil uil-server"></i></span><div class="visual-caption"><span class="status-dot"></span> Building resilient systems</div></div>
                 </div>
 
                 <div class="scroll-icon-box">
@@ -135,12 +139,10 @@
                 <div class="about-container">
                     <div class="about-left">
                         <div class="about-info">
-                            <h3 data-i18n="about.title">My introduction</h3>
+                            <span class="eyebrow">01 / PROFILE</span>
+                            <h3 data-i18n="about.title">Engineering secure infrastructure</h3>
                             <p data-i18n="about.description">
-                                Computer Science and AI Engineering student specialized in Cybersecurity, Data, and AI.
-                                I build reliable web, cloud, and AI solutions with a strong focus on performance,
-                                security,
-                                and real-world impact.
+                                IT Infrastructure Engineer specializing in cybersecurity, cloud infrastructure and systems administration. I build and study secure, resilient environments, with additional interests in artificial intelligence and data engineering.
                             </p>
                             <div class="about-btn">
                                 <button class="btn" type="button" onclick="downloadCV()">
@@ -157,27 +159,27 @@
                                 <h3 data-i18n="skills.backend">Backend</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
-                                        <img src="./images/java.jpg" alt="Java">
+                                        <img src="https://cdn.simpleicons.org/java" alt="" onerror="this.onerror=null;this.src='./images/java.jpg'">
                                         <span>Java</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/nodejs.jpg" alt="Node.js">
+                                        <img src="https://cdn.simpleicons.org/nodedotjs" alt="" onerror="this.onerror=null;this.src='./images/nodejs.jpg'">
                                         <span>Node.js</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/express.jpg" alt="Express">
+                                        <img src="https://cdn.simpleicons.org/express" alt="" onerror="this.onerror=null;this.src='./images/express.jpg'">
                                         <span>Express</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/laravel.jpg" alt="Laravel">
+                                        <img src="https://cdn.simpleicons.org/laravel" alt="" onerror="this.onerror=null;this.src='./images/laravel.jpg'">
                                         <span>Laravel</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/c++.png" alt="C++">
+                                        <img src="https://cdn.simpleicons.org/cplusplus" alt="" onerror="this.onerror=null;this.src='./images/c++.png'">
                                         <span>C++</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/SpringBoot.png" alt="Spring Boot">
+                                        <img src="https://cdn.simpleicons.org/spring" alt="" onerror="this.onerror=null;this.src='./images/SpringBoot.png'">
                                         <span>Spring Boot</span>
                                     </div>
                                 </div>
@@ -187,15 +189,15 @@
                                 <h3 data-i18n="skills.cybersecurity">Cybersecurity</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
-                                        <img src="./images/kalilinux.png" alt="Kali Linux">
+                                        <img src="https://cdn.simpleicons.org/kalilinux" alt="" onerror="this.onerror=null;this.src='./images/kalilinux.png'">
                                         <span>Kali Linux</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/metasplot.png" alt="Metasploit">
+                                        <img src="https://cdn.simpleicons.org/metasploit" alt="" onerror="this.onerror=null;this.src='./images/metasplot.png'">
                                         <span>Metasploit</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/wirshark.png" alt="Wireshark">
+                                        <img src="https://cdn.simpleicons.org/wireshark" alt="" onerror="this.onerror=null;this.src='./images/wirshark.png'">
                                         <span>Wireshark</span>
                                     </div>
                                 </div>
@@ -205,23 +207,23 @@
                                 <h3 data-i18n="skills.aiData">AI &amp; Data</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
-                                        <img src="./images/python.png" alt="Python">
+                                        <img src="https://cdn.simpleicons.org/python" alt="" onerror="this.onerror=null;this.src='./images/python.png'">
                                         <span>Python</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/pytorch.png" alt="PyTorch">
+                                        <img src="https://cdn.simpleicons.org/pytorch" alt="" onerror="this.onerror=null;this.src='./images/pytorch.png'">
                                         <span>PyTorch</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/teserflow.png" alt="TensorFlow">
+                                        <img src="https://cdn.simpleicons.org/tensorflow" alt="" onerror="this.onerror=null;this.src='./images/teserflow.png'">
                                         <span>TensorFlow</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/skt.png" alt="Scikit-learn">
+                                        <img src="https://cdn.simpleicons.org/scikitlearn" alt="" onerror="this.onerror=null;this.src='./images/skt.png'">
                                         <span>Scikit-learn</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/panda.png" alt="Pandas">
+                                        <img src="https://cdn.simpleicons.org/pandas" alt="" onerror="this.onerror=null;this.src='./images/panda.png'">
                                         <span>Pandas</span>
                                     </div>
                                 </div>
@@ -231,15 +233,15 @@
                                 <h3 data-i18n="skills.devops">DevOps &amp; Cloud</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
-                                        <img src="./images/docker.jpg" alt="Docker">
+                                        <img src="https://cdn.simpleicons.org/docker" alt="" onerror="this.onerror=null;this.src='./images/docker.jpg'">
                                         <span>Docker</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/kb.png" alt="Kubernetes">
+                                        <img src="https://cdn.simpleicons.org/kubernetes" alt="" onerror="this.onerror=null;this.src='./images/kb.png'">
                                         <span>Kubernetes</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/aws.jpg" alt="AWS">
+                                        <img src="https://cdn.simpleicons.org/amazonaws" alt="" onerror="this.onerror=null;this.src='./images/aws.jpg'">
                                         <span>AWS</span>
                                     </div>
                                 </div>
@@ -249,11 +251,11 @@
                                 <h3 data-i18n="skills.database">Database</h3>
                                 <div class="tools-grid">
                                     <div class="tool-item">
-                                        <img src="./images/mysql.jpg" alt="MySQL">
+                                        <img src="https://cdn.simpleicons.org/mysql" alt="" onerror="this.onerror=null;this.src='./images/mysql.jpg'">
                                         <span>MySQL</span>
                                     </div>
                                     <div class="tool-item">
-                                        <img src="./images/mongodb (2).jpg" alt="MongoDB">
+                                        <img src="https://cdn.simpleicons.org/mongodb" alt="" onerror="this.onerror=null;this.src='./images/mongodb.png'">
                                         <span>MongoDB</span>
                                     </div>
                                 </div>
@@ -261,6 +263,52 @@
                         </div>
                     </div>
                 </div>
+                <div class="focus-grid"><article><span>01</span><i class="uil uil-server-network"></i><h3>Infrastructure & systems</h3><p>Systems administration, network foundations and dependable platform operations.</p></article><article><span>02</span><i class="uil uil-shield-check"></i><h3>Cybersecurity</h3><p>Security monitoring, threat detection and practical defensive security labs.</p></article><article><span>03</span><i class="uil uil-cloud-shield"></i><h3>Cloud security</h3><p>Cloud infrastructure and security workflows, with hands-on AWS projects.</p></article><article><span>04</span><i class="uil uil-brain"></i><h3>AI & data</h3><p>Computer vision and MLOps projects connecting models to deployable systems.</p></article></div>
+                <section class="academic-section" id="education" aria-labelledby="education-title">
+  <div class="academic-intro">
+    <span class="eyebrow">02 / PARCOURS ACADÉMIQUE</span>
+    <h2 id="education-title">Une formation, deux spécialisations complémentaires</h2>
+    <p>Du développement digital à l’ingénierie informatique, puis aux réseaux et à la cyberdéfense : un parcours construit autour des systèmes et de leur sécurité.</p>
+  </div>
+  <div class="academic-path">
+    <article class="academic-card academic-card--ista">
+      <div class="academic-card__top"><span class="academic-step">01</span><span class="academic-period">2021 — 2023</span></div>
+      <div class="academic-mark"><i class="uil uil-desktop" aria-hidden="true"></i></div>
+      <span class="academic-kicker">DÉVELOPPEMENT DIGITAL</span>
+      <h3>ISTA</h3>
+      <p class="academic-qualification">Technicien spécialisé en Développement Digital</p>
+      <p class="academic-description">Option Web Full Stack · Première promotion</p>
+      <div class="academic-tags"><span>Développement web</span><span>Web Full Stack</span></div>
+    </article>
+    <article class="academic-card academic-card--hestim">
+      <div class="academic-card__top"><span class="academic-step">02</span><span class="academic-period">2023 — 2026</span></div>
+      <div class="academic-mark"><i class="uil uil-graduation-cap" aria-hidden="true"></i></div>
+      <span class="academic-kicker">CYCLE INGÉNIEUR</span>
+      <h3>HESTIM</h3>
+      <p class="academic-qualification">Diplôme d’ingénieur d’État en Génie Informatique</p>
+      <p class="academic-description">Big Data et Intelligence Artificielle</p>
+      <div class="academic-tags"><span>Génie informatique</span><span>Big Data</span><span>IA</span></div>
+    </article>
+    <article class="academic-card academic-card--insa">
+      <div class="academic-card__top"><span class="academic-step">03</span><span class="academic-period">2024 — 2026</span></div>
+      <div class="academic-mark"><i class="uil uil-shield-check" aria-hidden="true"></i></div>
+      <span class="academic-kicker">DOUBLE DIPLOMATION · EN PARALLÈLE</span>
+      <h3>INSA Hauts-de-France <span>· UPHF</span></h3>
+      <p class="academic-qualification">Master Réseaux et Télécommunications</p>
+      <p class="academic-description">Parcours Cyberdéfense et Sécurité de l’Information (CDSI)</p>
+      <div class="academic-tags"><span>Réseaux</span><span>Télécommunications</span><span>Cyberdéfense</span></div>
+    </article>
+  </div>
+</section>
+<section class="career-section" aria-labelledby="career-title">
+  <div class="career-heading"><span class="eyebrow">03 / EXPÉRIENCE</span><h2 id="career-title">Du parcours aux projets terrain</h2><p>Expériences et réalisations techniques présentées dans mes CV et projets.</p></div>
+  <div class="timeline">
+    <article class="timeline-item"><span class="timeline-mark"></span><div><span class="timeline-type">PROJET DE FIN D’ÉTUDES · FÉV. — JUIL. 2026</span><h3>Hexcel · Digitalisation du Daily Management System</h3><p>Conception d’une application de suivi des actions opérationnelles avec React, TypeScript, ASP.NET Core et SQL Server. Intégration d’un module local d’aide à la décision avec Kafka et Docker.</p></div></article>
+    <article class="timeline-item"><span class="timeline-mark"></span><div><span class="timeline-type">STAGE EN INTELLIGENCE ARTIFICIELLE · AVR. — JUIL. 2025</span><h3>HESTIM · Détection de comportements suspects</h3><p>Contribution à un système de détection de comportements suspects dans des vidéos de surveillance, basé sur l’intelligence artificielle et la vision par ordinateur.</p></div></article>
+    <article class="timeline-item"><span class="timeline-mark"></span><div><span class="timeline-type">STAGE · PROJET</span><h3>Capgemini · Application de qualification technique</h3><p>Développement d’une application web destinée à accompagner la qualification technique des nouvelles recrues.</p></div></article>
+  </div>
+</section>
+                <section class="expertise-section" aria-labelledby="expertise-title"><div class="career-heading"><span class="eyebrow">04 / TOOLKIT</span><h2 id="expertise-title">Technical areas</h2><p>Tools and technologies represented in the existing portfolio.</p></div><div class="expertise-grid"><article><i class="uil uil-shield-check"></i><h3>Security & networking</h3><p>Cybersecurity · Kali Linux · Metasploit · Wireshark · Honeypots</p></article><article><i class="uil uil-cloud"></i><h3>Cloud & delivery</h3><p>AWS · Docker · Kubernetes · CI/CD · GitHub Actions</p></article><article><i class="uil uil-brain"></i><h3>AI & data</h3><p>Python · PyTorch · TensorFlow · Scikit-learn · Pandas</p></article><article><i class="uil uil-database"></i><h3>Applications & data stores</h3><p>Java · Spring Boot · Node.js · MySQL · MongoDB</p></article></div></section>
             </section>
 
             <section class="section" id="projects">
@@ -283,13 +331,15 @@
 
                         <div class="project-modal__content">
                             <div class="project-modal__media">
+                                <span class="project-modal__media-label"><i class="uil uil-image" aria-hidden="true"></i> PROJECT VISUAL</span>
                                 <img id="projectModalImage" src="" alt="">
                             </div>
 
                             <div class="project-modal__body">
-                                <span class="project-modal__eyebrow" data-i18n="projects.modalLabel">Project
-                                    Details</span>
+                                <div class="project-modal__topline"><span class="project-modal__eyebrow" data-i18n="projects.modalLabel">Technical case study</span><span class="project-modal__index" id="projectModalIndex"></span></div>
                                 <h2 id="projectModalTitle"></h2>
+                                <p class="project-modal__summary" id="projectModalSummary"></p>
+                                <div class="project-modal__tech" id="projectModalTech" aria-label="Project technologies"></div>
                                 <div class="project-modal__text" id="projectModalText"></div>
                                 <div class="project-modal__actions">
                                     <a id="projectModalLink" class="project-btn" href="#" target="_blank"
@@ -300,6 +350,32 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section credentials-section" id="credentials"><div class="top-header"><span class="eyebrow">05 / LEARNING</span><h1>Credentials & learning</h1><span>Selected credentials already represented in my professional profile.</span></div><div class="credential-grid"><a href="https://www.credly.com/users/sabyoud-zohair" target="_blank" rel="noopener noreferrer"><span class="credential-icon"><i class="uil uil-award"></i></span><span><b>Huawei HCIA-Security</b><small>Huawei · Credential profile</small></span><i class="uil uil-arrow-up-right"></i></a><a href="https://www.credly.com/users/sabyoud-zohair" target="_blank" rel="noopener noreferrer"><span class="credential-icon"><i class="uil uil-cloud"></i></span><span><b>Huawei HCIA-Cloud Computing</b><small>Huawei · Credential profile</small></span><i class="uil uil-arrow-up-right"></i></a><a href="https://www.credly.com/users/sabyoud-zohair" target="_blank" rel="noopener noreferrer"><span class="credential-icon"><i class="uil uil-chart-line"></i></span><span><b>AWS Academy Graduate</b><small>Cloud Data Pipeline Builder · Credential profile</small></span><i class="uil uil-arrow-up-right"></i></a><a href="https://www.credly.com/users/sabyoud-zohair" target="_blank" rel="noopener noreferrer"><span class="credential-icon"><i class="uil uil-linux"></i></span><span><b>Red Hat RH104</b><small>Red Hat · Credential profile</small></span><i class="uil uil-arrow-up-right"></i></a><a href="https://www.credly.com/users/sabyoud-zohair" target="_blank" rel="noopener noreferrer"><span class="credential-icon"><i class="uil uil-clipboard-notes"></i></span><span><b>Google Project Management</b><small>Google · Credential profile</small></span><i class="uil uil-arrow-up-right"></i></a></div></section>
+
+            <section class="section terminal-section" id="terminal" aria-labelledby="terminal-title">
+                <div class="top-header terminal-heading">
+                    <span class="eyebrow">06 / LIVE PROFILE</span>
+                    <h1 id="terminal-title" data-i18n="terminal.title">Interactive terminal</h1>
+                    <span data-i18n="terminal.subtitle">Explore my professional profile through a Linux-inspired interactive terminal.</span>
+                </div>
+                <div class="terminal-window" id="interactiveTerminal">
+                    <div class="terminal-bar">
+                        <div class="terminal-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <span class="terminal-path">zohair@portfolio: <b>~/profile</b></span>
+                        <span class="terminal-status"><i></i> SYSTEM ONLINE <span>·</span> INTERACTIVE TERMINAL</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-output" id="terminalOutput" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0"></div>
+                        <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+                            <label class="visually-hidden" for="terminalInput" data-i18n="terminal.inputLabel">Enter a terminal command</label>
+                            <span class="terminal-prompt" aria-hidden="true">zohair@portfolio:~$</span>
+                            <input id="terminalInput" name="command" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="send" aria-describedby="terminalHint">
+                        </form>
+                        <p class="terminal-hint" id="terminalHint"><span data-i18n="terminal.hint">Type</span> <kbd>help</kbd> <span data-i18n="terminal.hintEnd">to see available commands · ↑/↓ history · Tab autocomplete</span></p>
                     </div>
                 </div>
             </section>
@@ -315,8 +391,8 @@
                         <div class="contact-info">
                             <h2><span data-i18n="contact.cardTitle">Contact me</span> <i
                                     class="uil uil-corner-right-down"></i></h2>
-                            <p><i class="uil uil-envelope"></i> sabyoudzo@gmail.com</p>
-                            <p><i class="uil uil-phone"></i> +212 645 848 502</p>
+                            <a href="mailto:sabyoudzo@gmail.com"><i class="uil uil-envelope"></i> sabyoudzo@gmail.com</a>
+                            <a href="tel:+212645848502"><i class="uil uil-phone"></i> +212 645 848 502</a>
                             <p><i class="uil uil-map-marker"></i> Casablanca, Morocco</p>
                         </div>
                     </div>
@@ -325,17 +401,21 @@
                         <div class="contact-panel">
                             <form id="contactForm" class="form-control">
                                 <div class="form-inputs">
-                                    <input type="text" id="firstName" class="input-field"
+                                    <label class="visually-hidden" for="firstName">First name</label>
+                                    <input type="text" id="firstName" name="firstName" autocomplete="given-name" class="input-field"
                                         data-i18n-placeholder="form.firstName" placeholder="First Name" required>
-                                    <input type="text" id="lastName" class="input-field"
+                                    <label class="visually-hidden" for="lastName">Last name</label>
+                                    <input type="text" id="lastName" name="lastName" autocomplete="family-name" class="input-field"
                                         data-i18n-placeholder="form.lastName" placeholder="Last Name" required>
                                 </div>
                                 <div class="form-inputs form-inputs--single">
-                                    <input type="email" id="email" class="input-field"
+                                    <label class="visually-hidden" for="email">Email address</label>
+                                    <input type="email" id="email" name="email" autocomplete="email" class="input-field"
                                         data-i18n-placeholder="form.email" placeholder="Email" required>
                                 </div>
                                 <div class="text-area">
-                                    <textarea id="message" data-i18n-placeholder="form.message" placeholder="Message"
+                                    <label class="visually-hidden" for="message">Your message</label>
+                                    <textarea id="message" name="message" rows="6" data-i18n-placeholder="form.message" placeholder="Message"
                                         required></textarea>
                                 </div>
                                 <div class="form-button">
@@ -361,6 +441,9 @@
                     </li>
                     <li class="footer_menu_list">
                         <a href="#about" data-i18n="nav.about">About</a>
+                    </li>
+                    <li class="footer_menu_list">
+                        <a href="#education" data-i18n="nav.education">Education</a>
                     </li>
                     <li class="footer_menu_list">
                         <a href="#projects" data-i18n="nav.projects">Projects</a>
@@ -391,9 +474,7 @@
         </footer>
     </div>
 
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="./main.js"></script>
+    <script src="./main.js?v=20261226-20"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.7.32/sweetalert2.all.min.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
