@@ -72,7 +72,7 @@ const translations = {
     "form.invalid.title": "Please check your details",
     "form.invalid.name": "Enter a name with 2–60 letters. Spaces, apostrophes and hyphens are allowed.",
     "form.invalid.email": "Enter a valid email address so I can reply.",
-    "form.invalid.message": "Write a meaningful message with at least 3 words and 15 letters or numbers (maximum 3,000 characters).",
+    "form.invalid.message": "Enter a message of up to 3,000 characters.",
     "alerts.sending": "Sending…",
     "alerts.success.title": "Message sent!",
     "alerts.success.body": "Thanks for reaching out. Your message was delivered, and I’ll get back to you soon.",
@@ -159,7 +159,7 @@ const translations = {
     "form.invalid.title": "Vérifiez les informations saisies",
     "form.invalid.name": "Saisissez un nom de 2 à 60 lettres. Les espaces, apostrophes et traits d’union sont acceptés.",
     "form.invalid.email": "Saisissez une adresse e-mail valide pour que je puisse vous répondre.",
-    "form.invalid.message": "Écrivez un message pertinent d’au moins 3 mots et 15 lettres ou chiffres (3 000 caractères maximum).",
+    "form.invalid.message": "Saisissez un message de 3 000 caractères maximum.",
     "alerts.sending": "Envoi en cours…",
     "alerts.success.title": "Message envoyé !",
     "alerts.success.body": "Merci pour votre message. Il m’a bien été transmis et je vous répondrai bientôt.",
@@ -176,6 +176,36 @@ const translations = {
 };
 
 const projects = [
+  {
+    featured: true,
+    image: "./images/cloud%20builder.jpeg",
+    technologies: ["AWS IAM", "Amazon VPC", "Network Firewall", "S3", "KMS", "CloudTrail", "CloudWatch", "AWS Config"],
+    icon: "uil-shield-check",
+    link: "https://lnkd.in/p/eBw_5MJJ",
+    title: { en: "AWS Cloud Security – Securing and Monitoring Cloud Resources", fr: "Sécurisation et surveillance des ressources avec AWS" },
+    short: {
+      en: "Secure AWS architecture focused on identity, network protection, encryption, activity auditing, and resource compliance.",
+      fr: "Architecture AWS sécurisée axée sur les identités, la protection réseau, le chiffrement, l’audit des activités et la conformité des ressources."
+    },
+    details: {
+      en: [
+        "Designed and implemented a secure AWS cloud architecture focused on protecting cloud resources, securing network communications, encrypting sensitive data, and monitoring infrastructure activities.",
+        "Academic context: Master’s degree in Networks and Telecommunications, Cyberdefense and Information Security (CDSI), INSA Hauts-de-France, as part of a double graduation with HESTIM.",
+        "AWS IAM — identity and access management. Amazon VPC — network isolation and segmentation. AWS Network Firewall — network traffic filtering and protection. Amazon S3 — secure cloud storage. AWS KMS — encryption and key management.",
+        "AWS CloudTrail — activity tracking and auditing. Amazon CloudWatch — infrastructure monitoring and observability. AWS Config — resource configuration monitoring and compliance.",
+        "Security objectives: implement secure cloud infrastructure; apply IAM best practices; protect sensitive data with encryption; secure network architecture and traffic; monitor cloud activities and detect suspicious behavior; improve cloud security posture and resource compliance.",
+        "Implementation details, measured results, and specific technical challenges were not documented in the available project brief."
+      ],
+      fr: [
+        "Conception et mise en œuvre d’une architecture cloud AWS sécurisée afin de protéger les ressources, sécuriser les communications réseau, chiffrer les données sensibles et surveiller les activités de l’infrastructure.",
+        "Contexte académique : Master Réseaux et Télécommunications, Cyberdéfense et Sécurité de l’Information (CDSI), INSA Hauts-de-France, dans le cadre de la double diplomation avec HESTIM.",
+        "AWS IAM — gestion des identités et des accès. Amazon VPC — isolation et segmentation réseau. AWS Network Firewall — filtrage et protection du trafic réseau. Amazon S3 — stockage cloud sécurisé. AWS KMS — chiffrement et gestion des clés.",
+        "AWS CloudTrail — suivi et audit des activités. Amazon CloudWatch — supervision et observabilité de l’infrastructure. AWS Config — suivi de la configuration des ressources et conformité.",
+        "Objectifs de sécurité : mettre en place une infrastructure cloud sécurisée ; appliquer les bonnes pratiques IAM ; protéger les données sensibles par chiffrement ; sécuriser l’architecture et le trafic réseau ; surveiller les activités cloud et détecter les comportements suspects ; améliorer la posture de sécurité et la conformité des ressources.",
+        "Les détails de mise en œuvre, résultats mesurés et défis techniques précis ne sont pas documentés dans les informations disponibles."
+      ]
+    }
+  },
   {
     image: "./images/HoneyPot.png",
     technologies: ["AWS", "Cowrie", "ELK Stack", "Python"],
@@ -588,10 +618,10 @@ function renderProjects() {
     const viewLabel = translations[currentLanguage]["projects.viewProject"];
 
     return `
-      <article class="certification-card is-clickable" data-project-index="${index}" data-hint="${hint}" tabindex="0" role="button" aria-label="${title}">
+      <article class="certification-card is-clickable ${project.featured ? "project-card--featured" : ""}" data-project-index="${index}" data-hint="${hint}" tabindex="0" role="button" aria-label="${title}">
         <div class="certification-img">
           <img src="${project.image}" alt="${title}" loading="lazy" decoding="async" onerror="this.closest('.certification-img').classList.add('image-missing'); this.remove()">
-          <span class="project-image-badge"><i class="uil ${project.icon}" aria-hidden="true"></i> PROJECT ${String(index + 1).padStart(2, "0")}</span>
+          <span class="project-image-badge"><i class="uil ${project.icon}" aria-hidden="true"></i> ${project.featured ? "FEATURED CLOUD SECURITY" : `PROJECT ${String(index + 1).padStart(2, "0")}`}</span>
         </div>
         <h3>${title}</h3>
         <p>${shortText}</p>
@@ -607,7 +637,6 @@ function renderProjects() {
 function openProjectModal(index) {
   const modal = document.getElementById("projectModal");
   const modalTitle = document.getElementById("projectModalTitle");
-  const modalImage = document.getElementById("projectModalImage");
   const modalMedia = modal.querySelector(".project-modal__media");
   const modalSummary = document.getElementById("projectModalSummary");
   const modalTech = document.getElementById("projectModalTech");
@@ -616,20 +645,36 @@ function openProjectModal(index) {
   const modalLink = document.getElementById("projectModalLink");
   const project = projects[index];
 
-  if (!modal || !modalTitle || !modalImage || !modalSummary || !modalTech || !modalIndex || !modalText || !modalLink || !project) {
+  if (!modal || !modalTitle || !modalMedia || !modalSummary || !modalTech || !modalIndex || !modalText || !modalLink || !project) {
     return;
   }
 
   activeProjectIndex = index;
   projectFocusReturnTarget = document.querySelector(`.certification-card[data-project-index="${index}"]`);
   modalTitle.textContent = project.title[currentLanguage];
-  modalImage.src = project.image;
-  modalImage.alt = project.title[currentLanguage];
   modalMedia?.style.setProperty("--project-image", `url("${project.image}")`);
   modalSummary.textContent = project.short[currentLanguage];
   modalIndex.textContent = `${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
   modalTech.innerHTML = project.technologies.map((technology) => `<span>${technology}</span>`).join("");
   modalText.innerHTML = project.details[currentLanguage].map((paragraph) => `<p>${paragraph}</p>`).join("");
+  modal.classList.toggle("project-modal--aws", Boolean(project.featured));
+  modalMedia?.classList.toggle("project-modal__media--architecture", Boolean(project.featured));
+  if (project.featured) {
+    modalMedia.innerHTML = `<span class="project-modal__media-label"><i class="uil uil-shield-check" aria-hidden="true"></i> AWS SECURITY ARCHITECTURE</span>
+      <div class="aws-architecture" role="img" aria-label="AWS security architecture: IAM governs access to a VPC, protected by Network Firewall, with encrypted S3 storage using KMS; CloudTrail and AWS Config feed CloudWatch monitoring.">
+        <div class="aws-arch-top"><span class="aws-arch-mark">aws</span><span>SECURE CLOUD ENVIRONMENT<small>Identity · Network · Data · Observability</small></span></div>
+        <div class="aws-arch-users"><i class="uil uil-users-alt"></i><b>Authorized identities</b><span>IAM policies &amp; roles</span></div>
+        <div class="aws-arch-flow"><span>IAM</span><i></i><span>VPC</span><i></i><span>Network Firewall</span></div>
+        <div class="aws-arch-zone"><div class="aws-arch-zone-title"><i class="uil uil-server-network"></i> Amazon VPC <small>Isolated network boundary</small></div>
+          <div class="aws-arch-services"><div class="aws-arch-service"><i class="uil uil-cloud-lock"></i><b>Amazon S3</b><small>Protected storage</small></div><div class="aws-arch-service aws-arch-kms"><i class="uil uil-key-skeleton"></i><b>AWS KMS</b><small>Encryption keys</small></div></div>
+          <div class="aws-arch-encrypt">S3 data encryption managed with KMS</div>
+        </div>
+        <div class="aws-arch-observe"><div><i class="uil uil-history"></i><b>CloudTrail</b><small>Activity audit</small></div><span>→</span><div><i class="uil uil-setting"></i><b>AWS Config</b><small>Configuration &amp; compliance</small></div><span>→</span><div class="aws-arch-watch"><i class="uil uil-chart-line"></i><b>CloudWatch</b><small>Monitoring &amp; observability</small></div></div>
+        <div class="aws-arch-foot"><i class="uil uil-lock-alt"></i> Identity controls · Network protection · Encrypted data · Continuous visibility</div>
+      </div>`;
+  } else {
+    modalMedia.innerHTML = `<span class="project-modal__media-label"><i class="uil uil-image" aria-hidden="true"></i> PROJECT VISUAL</span><img id="projectModalImage" src="${project.image}" alt="${project.title[currentLanguage]}">`;
+  }
   modalLink.href = project.link;
   modal.hidden = false;
   document.body.classList.add("modal-open");
@@ -762,11 +807,8 @@ function showContactNotice({ icon, title, text, success = false }) {
       allowOutsideClick: true,
       allowEscapeKey: true,
       didOpen: (popup) => {
-        popup.addEventListener("click", (event) => {
-          if (event.target.closest(".swal2-confirm") && !event.target.closest(".swal2-confirm").disabled) {
-            window.setTimeout(() => window.Swal.close(), 0);
-          }
-        });
+        const closeButton = popup.querySelector(".swal2-confirm");
+        closeButton?.addEventListener("click", () => window.Swal.close(), { once: true });
       }
     });
   }
@@ -802,10 +844,7 @@ function initContactForm() {
     lastNameInput.value = lastName;
     emailInput.value = email;
     messageInput.value = message;
-    const namePattern = /^[\p{L}\p{M}][\p{L}\p{M} .'\u2019-]{0,58}[\p{L}\p{M}]$/u;
-    const messageWords = message.split(/\s+/).filter(Boolean);
-    const meaningfulCharacters = message.match(/[\p{L}\p{N}]/gu)?.length || 0;
-    const repeatedWord = /^(\p{L}{2,})(?:\s+\1){2,}$/iu.test(message);
+    const namePattern = /^[\p{L}\p{M}][\p{L}\p{M} .'\u2019-]{0,58}[\p{L}\p{M}.]$/u;
 
     contactForm.querySelectorAll("input, textarea").forEach((field) => field.removeAttribute("aria-invalid"));
 
@@ -820,7 +859,7 @@ function initContactForm() {
     } else if (!emailInput.checkValidity() || !email) {
       invalidField = emailInput;
       invalidMessage = translations[currentLanguage]["form.invalid.email"];
-    } else if (message.length > 3000 || messageWords.length < 3 || meaningfulCharacters < 15 || repeatedWord) {
+    } else if (!message || message.length > 3000) {
       invalidField = messageInput;
       invalidMessage = translations[currentLanguage]["form.invalid.message"];
     }
@@ -857,7 +896,7 @@ function initContactForm() {
         message,
         to_name: "SABYOUD ZOHAIR",
         reply_to: email,
-        to_email: "z.sabyoud@hestim.ma"
+        to_email: "sabyoudzo@gmail.com"
       });
 
       contactForm.reset();

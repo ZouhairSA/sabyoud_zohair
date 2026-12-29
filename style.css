@@ -1431,6 +1431,28 @@ html{scrollbar-gutter:stable}
 [data-theme="light"] .certification-img.image-missing:before{background:#d9e5f2}
 @media(max-width:760px){.theme-toggle{width:38px;height:38px}.lang-switch{height:38px}}
 
+/* Featured AWS cloud security case study. */
+.project-card--featured{position:relative;overflow:hidden;border-color:rgba(56,189,248,.42);background:radial-gradient(ellipse at 85% 5%,rgba(14,116,144,.2),transparent 42%),linear-gradient(150deg,#101d30,#0c1523 72%);box-shadow:0 12px 38px rgba(2,8,23,.2)}
+.project-card--featured:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#f59e0b,#38bdf8,transparent)}
+.project-card--featured:hover,.project-card--featured:focus-visible{border-color:rgba(125,211,252,.8);box-shadow:0 20px 50px rgba(2,8,23,.38),0 0 30px rgba(56,189,248,.1)}
+.project-card--featured .certification-img{background:radial-gradient(circle at 50% 60%,rgba(56,189,248,.2),transparent 50%),linear-gradient(145deg,#0e1b2b,#09111e)}
+.project-card--featured .certification-img:after{content:none}
+.project-card--featured .certification-img img{width:100%;height:100%;object-fit:cover;padding:0;filter:none}
+.project-card--featured .project-image-badge{border-color:rgba(125,211,252,.26);color:#d9f4ff}
+.project-card--featured h3{color:#f5faff}
+.project-card--featured .project-btn{position:relative;z-index:1;background:rgba(56,189,248,.09);border-color:rgba(56,189,248,.26);color:#bcecff}
+.project-card--featured .project-details-btn{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2);color:#fbd38d}
+.project-modal__media--architecture{padding:24px;background:radial-gradient(ellipse at 50% 45%,rgba(14,116,144,.18),transparent 68%),linear-gradient(155deg,#0b1726,#08111c)}
+.project-modal__media--architecture:before{display:none}
+.aws-architecture{position:relative;z-index:1;width:100%;height:100%;min-height:420px;display:flex;flex-direction:column;gap:12px;padding:21px;border:1px solid rgba(56,189,248,.24);border-radius:14px;background:linear-gradient(145deg,rgba(13,27,44,.96),rgba(8,17,29,.98));box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 0 38px rgba(56,189,248,.035);color:#e4eef8;font-size:10px}
+.aws-arch-top{display:flex;align-items:center;gap:11px;color:#eaf6ff;font-weight:800;letter-spacing:.08em}.aws-arch-mark{display:grid;place-items:center;width:37px;height:32px;border-radius:7px;background:#f59e0b;color:#132132;font-size:15px;font-weight:850;letter-spacing:-.08em}.aws-arch-top small,.aws-arch-zone-title small{display:block;margin-top:4px;color:#7890a8;font-size:8px;font-weight:500;letter-spacing:.02em}
+.aws-arch-users{display:grid;grid-template-columns:22px 1fr;align-items:center;column-gap:7px;padding:9px 11px;border:1px solid rgba(56,189,248,.18);border-radius:8px;background:rgba(56,189,248,.055)}.aws-arch-users i{grid-row:span 2;color:#7dd3fc;font-size:17px}.aws-arch-users span{grid-column:2;color:#7f93a9;font-size:8px}
+.aws-arch-flow{display:flex;align-items:center;justify-content:center;gap:8px;color:#9ee5fb;font-size:9px;font-weight:750}.aws-arch-flow span{padding:7px 9px;border:1px solid rgba(56,189,248,.27);border-radius:6px;background:#10263a}.aws-arch-flow i{position:relative;flex:1;height:1px;max-width:40px;background:#38bdf8}.aws-arch-flow i:after{content:"";position:absolute;right:0;top:-3px;border:3px solid transparent;border-right:0;border-left-color:#38bdf8}
+.aws-arch-zone{padding:12px;border:1px solid rgba(56,189,248,.24);border-radius:10px;background:rgba(56,189,248,.035)}.aws-arch-zone-title{color:#9ddcf0;font-size:10px;font-weight:750}.aws-arch-zone-title i{margin-right:5px}.aws-arch-services{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.aws-arch-service{display:grid;grid-template-columns:27px 1fr;align-items:center;column-gap:5px;padding:10px 8px;border:1px solid rgba(148,163,184,.13);border-radius:7px;background:rgba(15,29,46,.85)}.aws-arch-service>i{grid-row:span 2;color:#7dd3fc;font-size:18px}.aws-arch-service b{font-size:9px}.aws-arch-service small{color:#8194a9;font-size:7px}.aws-arch-kms>i{color:#f6bd60}.aws-arch-encrypt{margin:8px auto 0;color:#86d9ed;font-size:8px}.aws-arch-observe{display:flex;align-items:center;justify-content:space-between;gap:5px}.aws-arch-observe>div{flex:1;display:grid;grid-template-columns:20px 1fr;align-items:center;padding:8px 6px;border:1px solid rgba(148,163,184,.14);border-radius:7px;background:rgba(15,29,46,.8)}.aws-arch-observe>div>i{grid-row:span 2;color:#7dd3fc;font-size:15px}.aws-arch-observe b{font-size:8px}.aws-arch-observe small{margin-top:3px;color:#8194a9;font-size:6px}.aws-arch-observe>span{color:#38bdf8}.aws-arch-watch{border-color:rgba(56,189,248,.3)!important}.aws-arch-foot{margin-top:auto;padding-top:9px;border-top:1px solid rgba(148,163,184,.12);color:#8ba1b8;font-size:7px;text-align:center}.aws-arch-foot i{margin-right:4px;color:#7dd3fc}
+.project-modal--aws .project-modal__content{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+@media(max-width:760px){.aws-architecture{min-height:390px;padding:15px;gap:10px}.aws-arch-flow{gap:5px}.aws-arch-flow span{padding:6px}.aws-arch-observe>div{padding:7px 4px;grid-template-columns:17px 1fr}.aws-arch-observe b{font-size:7px}.aws-arch-observe small{font-size:5.5px}}
+@media(prefers-reduced-motion:reduce){.project-card--featured .certification-img:after{box-shadow:none}}
+
 /* Motion system: quiet, responsive movement that supports the content. */
 #header{isolation:isolate}
 #header::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#38bdf8,#6366f1);transform:scaleX(var(--page-progress,0));transform-origin:left center;box-shadow:0 0 12px rgba(56,189,248,.32);pointer-events:none}
