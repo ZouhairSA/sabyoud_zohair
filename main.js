@@ -177,6 +177,20 @@ const translations = {
 
 const projects = [
   {
+    proxmox: true,
+    image: "./images/proxmox-architecture.svg",
+    gallery: ["./images/proxmox-architecture.svg", ...["1966", "1965", "1964", "1963", "1962", "1961", "1960", "1959", "1958", "1957"].map((n) => `./images/Proxmox/Capture%20d%E2%80%99%C3%A9cran%20(${n}).png`)],
+    technologies: ["Proxmox VE 9.2", "VMware Workstation", "Debian / Ubuntu", "Linux Bridge", "VLAN 20", "TCP/IP", "PAM / PVE", "RBAC"],
+    icon: "uil-server-network",
+    link: "#",
+    title: { en: "Proxmox VE — Virtualization & Infrastructure Administration", fr: "Proxmox VE — Virtualisation et administration d’infrastructure" },
+    short: { en: "Personal nested virtualization lab exploring Linux networking, VLAN segmentation, troubleshooting and role-based access.", fr: "Laboratoire personnel de virtualisation imbriquée autour du réseau Linux, des VLAN, du dépannage et des accès par rôles." },
+    details: {
+      en: ["PERSONAL LAB · Proxmox VE 9.2 installed under VMware Workstation, with an Ubuntu virtual machine used to explore nested virtualization and administration.", "NETWORK CONFIGURATION · Linux bridge vmbr0, static addressing, gateway and DNS configuration. The documented VLAN design uses VLAN 20, vmbr0.20 and 10.10.20.0/24.", "TROUBLESHOOTING · Investigated addressing and subnet mismatches, disconnected interfaces and host connectivity using ip, ping and ipconfig.", "IDENTITY & ACCESS · Explored PAM and PVE realms, users, groups, roles and VM permissions with the least-privilege principle.", "VALIDATION SCOPE · VLAN trunking and inter-VLAN routing are not claimed as end-to-end validated. The screenshots show project work; no unrecorded test results or production capabilities are implied."],
+      fr: ["LABORATOIRE PERSONNEL · Proxmox VE 9.2 installé sous VMware Workstation, avec une machine virtuelle Ubuntu pour explorer la virtualisation imbriquée et l’administration.", "CONFIGURATION RÉSEAU · Bridge Linux vmbr0, adressage statique, passerelle et DNS. La conception documentée du VLAN utilise le VLAN 20, vmbr0.20 et 10.10.20.0/24.", "DÉPANNAGE · Analyse des incohérences d’adressage et de sous-réseau, des interfaces déconnectées et de la connectivité avec ip, ping et ipconfig.", "IDENTITÉS ET ACCÈS · Exploration des realms PAM et PVE, des utilisateurs, groupes, rôles et permissions VM selon le principe du moindre privilège.", "PÉRIMÈTRE DE VALIDATION · Le trunk VLAN et le routage inter-VLAN ne sont pas présentés comme validés de bout en bout. Les captures illustrent le travail réalisé ; aucun résultat de test ni capacité de production non documenté n’est affirmé."]
+    }
+  },
+  {
     featured: true,
     image: "./images/cloud%20builder.jpeg",
     technologies: ["AWS IAM", "Amazon VPC", "Network Firewall", "S3", "KMS", "CloudTrail", "CloudWatch", "AWS Config"],
@@ -621,11 +635,11 @@ function renderProjects() {
       <article class="certification-card is-clickable ${project.featured ? "project-card--featured" : ""}" data-project-index="${index}" data-hint="${hint}" tabindex="0" role="button" aria-label="${title}">
         <div class="certification-img">
           <img src="${project.image}" alt="${title}" loading="lazy" decoding="async" onerror="this.closest('.certification-img').classList.add('image-missing'); this.remove()">
-          <span class="project-image-badge"><i class="uil ${project.icon}" aria-hidden="true"></i> ${project.featured ? "FEATURED CLOUD SECURITY" : `PROJECT ${String(index + 1).padStart(2, "0")}`}</span>
+          <span class="project-image-badge"><i class="uil ${project.icon}" aria-hidden="true"></i> ${project.proxmox ? "PERSONAL LAB · PROXMOX VE 9.2" : project.featured ? "FEATURED CLOUD SECURITY" : `PROJECT ${String(index + 1).padStart(2, "0")}`}</span>
         </div>
         <h3>${title}</h3>
         <p>${shortText}</p>
-        <a href="${project.link}" class="project-btn" target="_blank" rel="noopener noreferrer">
+        <a href="${project.link}" class="project-btn" ${project.proxmox ? 'data-project-details="true"' : 'target="_blank" rel="noopener noreferrer"'}>
           ${viewLabel} <i class="uil ${project.icon}"></i>
         </a>
         <button type="button" class="project-btn project-details-btn">${detailsLabel}</button>
@@ -658,8 +672,16 @@ function openProjectModal(index) {
   modalTech.innerHTML = project.technologies.map((technology) => `<span>${technology}</span>`).join("");
   modalText.innerHTML = project.details[currentLanguage].map((paragraph) => `<p>${paragraph}</p>`).join("");
   modal.classList.toggle("project-modal--aws", Boolean(project.featured));
+  modal.classList.toggle("project-modal--proxmox", Boolean(project.proxmox));
   modalMedia?.classList.toggle("project-modal__media--architecture", Boolean(project.featured));
-  if (project.featured) {
+  if (project.proxmox) {
+    project.gallery.forEach((src) => { const preload = new Image(); preload.src = src; });
+    modalMedia.innerHTML = `<span class="project-modal__media-label"><i class="uil uil-server-network" aria-hidden="true"></i> PERSONAL LAB · PROXMOX VE 9.2</span>
+      <div class="proxmox-carousel" data-proxmox-gallery='${JSON.stringify(project.gallery)}' data-slide="0" aria-label="Proxmox lab image carousel">
+        <div class="proxmox-carousel__stage"><img class="proxmox-carousel__image" src="${project.gallery[0]}" alt="Proxmox VE 9.2 lab architecture diagram" draggable="false"></div>
+        <div class="proxmox-carousel__controls"><button type="button" data-carousel-step="-1" aria-label="Previous image"><i class="uil uil-angle-left"></i></button><span class="proxmox-carousel__count" aria-live="polite">ARCHITECTURE · 1 / ${project.gallery.length}</span><button type="button" data-carousel-step="1" aria-label="Next image"><i class="uil uil-angle-right"></i></button></div>
+      </div>`;
+  } else if (project.featured) {
     modalMedia.innerHTML = `<span class="project-modal__media-label"><i class="uil uil-shield-check" aria-hidden="true"></i> AWS SECURITY ARCHITECTURE</span>
       <div class="aws-architecture" role="img" aria-label="AWS security architecture: IAM governs access to a VPC, protected by Network Firewall, with encrypted S3 storage using KMS; CloudTrail and AWS Config feed CloudWatch monitoring.">
         <div class="aws-arch-top"><span class="aws-arch-mark">aws</span><span>SECURE CLOUD ENVIRONMENT<small>Identity · Network · Data · Observability</small></span></div>
@@ -676,6 +698,7 @@ function openProjectModal(index) {
     modalMedia.innerHTML = `<span class="project-modal__media-label"><i class="uil uil-image" aria-hidden="true"></i> PROJECT VISUAL</span><img id="projectModalImage" src="${project.image}" alt="${project.title[currentLanguage]}">`;
   }
   modalLink.href = project.link;
+  modalLink.hidden = Boolean(project.proxmox);
   modal.hidden = false;
   document.body.classList.add("modal-open");
   document.getElementById("projectModalClose").focus();
@@ -717,6 +740,10 @@ function initProjectModal() {
 
     if (event.target.closest("a.project-btn")) {
       event.stopPropagation();
+      if (event.target.closest("a.project-btn").hasAttribute("data-project-details")) {
+        event.preventDefault();
+        openProjectModal(Number(card.dataset.projectIndex));
+      }
       return;
     }
 
@@ -736,8 +763,35 @@ function initProjectModal() {
   });
 
   modal.addEventListener("click", (event) => {
+    const carouselButton = event.target.closest("[data-carousel-step]");
+    if (carouselButton) {
+      const carousel = carouselButton.closest(".proxmox-carousel");
+      const gallery = JSON.parse(carousel.dataset.proxmoxGallery || "[]");
+      const total = gallery.length;
+      const slide = (Number(carousel.dataset.slide) + Number(carouselButton.dataset.carouselStep) + total) % total;
+      carousel.dataset.slide = String(slide);
+      const image = carousel.querySelector(".proxmox-carousel__image");
+      image.src = gallery[slide];
+      image.alt = slide === 0 ? "Proxmox VE 9.2 lab architecture diagram" : `Proxmox lab screenshot ${slide} of ${gallery.length - 1}`;
+      carousel.querySelector(".proxmox-carousel__count").textContent = slide === 0 ? `ARCHITECTURE · 1 / ${total}` : `SCREENSHOT ${slide} · ${slide + 1} / ${total}`;
+      return;
+    }
     if (event.target.hasAttribute("data-close-modal")) {
       closeProjectModal();
+    }
+  });
+
+  let carouselPointerStart = null;
+  modal.addEventListener("pointerdown", (event) => {
+    if (event.target.closest(".proxmox-carousel__stage")) carouselPointerStart = event.clientX;
+  });
+  modal.addEventListener("pointerup", (event) => {
+    if (carouselPointerStart === null) return;
+    const distance = event.clientX - carouselPointerStart;
+    carouselPointerStart = null;
+    if (Math.abs(distance) > 45) {
+      const direction = distance < 0 ? 1 : -1;
+      modal.querySelector(`[data-carousel-step="${direction}"]`)?.click();
     }
   });
 
