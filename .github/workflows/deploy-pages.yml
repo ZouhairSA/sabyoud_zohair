@@ -66,6 +66,20 @@ jobs:
           images/aws.jpg
           images/mysql.jpg
           images/mongodb.png
+          images/proxmox-architecture.svg
+          images/proxmox-icon.svg
+          images/firewall-icon.svg
+          images/dns-icon.svg
+          images/Proxmox/Capture d’écran (1957).png
+          images/Proxmox/Capture d’écran (1958).png
+          images/Proxmox/Capture d’écran (1959).png
+          images/Proxmox/Capture d’écran (1960).png
+          images/Proxmox/Capture d’écran (1961).png
+          images/Proxmox/Capture d’écran (1962).png
+          images/Proxmox/Capture d’écran (1963).png
+          images/Proxmox/Capture d’écran (1964).png
+          images/Proxmox/Capture d’écran (1965).png
+          images/Proxmox/Capture d’écran (1966).png
           pdf/New/Sabyoud Zohair.pdf
           ASSETS
           touch _site/.nojekyll
